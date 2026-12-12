@@ -1,6 +1,33 @@
+<p align="center">
+  <img src="apps/web/public/og.png" alt="EducacionIT Claude Academy" width="640" />
+</p>
+
+<p align="center">
+  <a href="https://braiantroncoso.github.io/curso-claude-code-educacionit/"><strong>Sitio en vivo</strong></a> ·
+  <a href="apps/web/content/colaboradores/README.md">Sumate como colaborador</a> ·
+  <a href="apps/web/content/proyectos-alumnos/README.md">Publicá tu proyecto</a>
+</p>
+
+<p align="center">
+  <img src="https://github.com/BraianTroncoso/curso-claude-code-educacionit/actions/workflows/deploy.yml/badge.svg" alt="Build & Deploy" />
+  <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/idiomas-ES%20%C2%B7%20EN%20%C2%B7%20PT-4f6bff" alt="ES · EN · PT" />
+</p>
+
 # EducacionIT Claude Academy
 
-Repo de la clase de **Automatización con Claude y Claude Code** de EducacionIT. Monorepo con el sitio del curso y dos sitios de clientes de ejemplo. Las tres aplicaciones son exports estáticos de Next.js y comparten toolchain, lockfile y controles de calidad.
+Repo vivo de la clase de **Automatización con Claude y Claude Code** en EducacionIT. Cada clase suma algo nuevo: ejemplos, agentes, skills y features hechas por alumnos. La idea no es solo mirar el código — es forkearlo, romperlo, abrir un PR y aprender a usar Claude Code sobre un proyecto real, no sobre un tutorial de juguete.
+
+Es un monorepo: el sitio del curso + dos sitios de clientes de ejemplo. Next.js 16, export estático, un único toolchain y lockfile para las tres apps.
+
+## Qué hay para explorar
+
+| | |
+| --- | --- |
+| 🧑‍🤝‍🧑 [**/comunidad/**](https://braiantroncoso.github.io/curso-claude-code-educacionit/comunidad/) | Quién aportó a este repo y qué construyó con Claude. |
+| 🤖 [**/experto-ia/**](https://braiantroncoso.github.io/curso-claude-code-educacionit/experto-ia/) | Wiki corta de tecnologías de IA — MCP, agentes, RAG, y la sección **Mundo Claude** (Claude Code, Claude en Chrome, Claude Desktop, Claude Meetings). |
+| 📝 [**/blog/**](https://braiantroncoso.github.io/curso-claude-code-educacionit/blog/) | Notas técnicas, de a poco traducidas a inglés y portugués. |
+| 🌐 **ES · EN · PT** | Todo el sitio cambia de idioma con el selector del navbar. |
 
 ## Inicio rápido
 
@@ -12,6 +39,15 @@ npm run dev
 ```
 
 El sitio principal queda disponible en `http://localhost:3000`. Antes de entregar un cambio ejecutá `npm run check`.
+
+## Sumate
+
+Este repo crece con cada alumno que pasa por la clase. Dos formas simples de dejar tu huella:
+
+- **Aparecé en `/comunidad/`** siguiendo la [plantilla de colaboradores](apps/web/content/colaboradores/README.md) — tu nombre, rol y 2-3 líneas sobre vos.
+- **Mostrá lo que construiste** con la [plantilla de proyectos](apps/web/content/proyectos-alumnos/README.md) — tu propio repo o una feature que le sumaste a este.
+
+Después corré `npm run check` y abrí el PR.
 
 ## Aplicaciones
 
@@ -49,3 +85,15 @@ Copiá el `.env.example` de la aplicación que vas a ejecutar a `.env.local`. No
 ## Despliegue
 
 GitHub Actions compila cada workspace, ensambla los tres exports y publica `gh-pages`. Cloudflare Pages puede usar `npm run deploy` con `_site/` como directorio de salida. Ver [docs/runbooks/deployment.md](docs/runbooks/deployment.md).
+
+---
+
+## Sobre el instructor
+
+<img src="apps/web/public/images/colaboradores/braian-troncoso.webp" alt="Braian Troncoso" width="96" align="left" />
+
+**Braian Troncoso** — Forward Deployed Engineer & Full Stack Developer, hoy enfocado en sistemas de IA agéntica: orquestación multi-agente, servidores MCP propios, context engineering y evals. Construyó agentes con Claude en producción que redujeron el costo de generación de contenido un 70%. Da esta clase en EducacionIT.
+
+**[Conectemos en LinkedIn ↗](https://www.linkedin.com/in/braian-troncoso/)** · [GitHub](https://github.com/BraianTroncoso) · [dmeter.com.ar](https://dmeter.com.ar/)
+
+<br clear="left" />
