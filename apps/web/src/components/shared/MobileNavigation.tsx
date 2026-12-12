@@ -69,9 +69,9 @@ const DESTINATIONS = [
   },
   {
     href: "/portfolio/",
-    es: "Portfolio",
-    en: "Portfolio",
-    pt: "Portfólio",
+    es: "Sobre mí",
+    en: "About me",
+    pt: "Sobre mim",
     icon: UserRound,
   },
 ];

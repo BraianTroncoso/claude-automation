@@ -31,7 +31,7 @@ const BOOT_LINES = [
   '[  OK  ] kernel: Linux version 6.8.0-arch-gaming (linux@archlinux)',
   '[  OK  ] kernel: CPU: Apple M3 Pro @ 3.2GHz',
   '[  OK  ] kernel: Memory: 36GB LPDDR5',
-  '[  OK  ] kernel: Loading EducacionIT Automation Module...',
+  '[  OK  ] kernel: Loading agentic workflow module...',
   '[  OK  ] systemd: Started Network Stack (IPv6 + IPv4)',
   '[  OK  ] systemd: Mounting /automation (Claude Code & AI automation workflows)',
   '[  OK  ] systemd: Mounting /skills (Python, SQL, Cloud, GenAI)',
@@ -40,7 +40,7 @@ const BOOT_LINES = [
   '[  OK  ] edu-init: Calibrating Automation Curriculum Interface...',
   '[  OK  ] edu-shell: Ready.',
   '',
-  'Welcome to EducacionIT Automation Lab',
+  "Welcome to Braian's terminal",
   'Type "help" for available commands.',
 ];
 
@@ -189,12 +189,12 @@ export default function Terminal() {
 
       case 'neofetch': {
         const info = [
-          'EducacionIT',
+          'Braian Troncoso',
           '─────────────────────────',
-          `OS:       Buenos Aires, Argentina`,
-          `Focus:    Automatización, IA & Datos`,
-          `Type:     Technology training institute`,
-          `Shell:    Python / SQL / n8n`,
+          `OS:       Argentina / Brasil`,
+          `Focus:    Agentes de IA & Claude Code`,
+          `Type:     Forward Deployed Engineer`,
+          `Shell:    Python / TypeScript / MCP`,
           ``,
           `Skills:`,
           ` - Python, Java, Go, Cloud`,
@@ -238,7 +238,7 @@ export default function Terminal() {
 
     const newHistory: HistoryEntry[] = [
       ...history,
-      { type: 'input', text: `educacionit@portfolio:~$ ${input}` },
+      { type: 'input', text: `braian@portfolio:~$ ${input}` },
     ];
 
     if (input.trim().toLowerCase() !== 'clear') {
@@ -286,7 +286,7 @@ export default function Terminal() {
 
       <section className="signal-terminal-dock" aria-label={lang === 'es' ? 'Terminal interactiva opcional' : 'Optional interactive terminal'}>
         <button className="signal-terminal-dock__trigger" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-          <span><TerminalSquare size={18} /><span><strong>educacionit@portfolio</strong><small>{lang === 'es' ? 'Experiencia opcional para perfiles técnicos' : 'Optional experience for technical profiles'}</small></span></span>
+          <span><TerminalSquare size={18} /><span><strong>braian@portfolio</strong><small>{lang === 'es' ? 'Experiencia opcional para perfiles técnicos' : 'Optional experience for technical profiles'}</small></span></span>
           <span>{expanded ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Explorar terminal' : 'Explore terminal')}<ChevronDown size={16} className={expanded ? 'rotate-180' : ''} /></span>
         </button>
         {expanded && (
@@ -299,7 +299,7 @@ export default function Terminal() {
             <div className="w-3 h-3 rounded-full bg-red-500" />
             <div className="w-3 h-3 rounded-full bg-yellow-500" />
             <div className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="signal-terminal-dock__title ml-2 text-xs terminal-font">educacionit@portfolio ~ zsh</span>
+            <span className="signal-terminal-dock__title ml-2 text-xs terminal-font">braian@portfolio ~ zsh</span>
           </div>
 
           {/* Terminal body */}
@@ -321,7 +321,7 @@ export default function Terminal() {
 
           {/* Input */}
           <form onSubmit={handleSubmit} className="signal-terminal-dock__command-line flex items-center px-4 py-3">
-            <span className="signal-terminal-dock__prompt text-xs terminal-font mr-2">educacionit@portfolio:~$</span>
+            <span className="signal-terminal-dock__prompt text-xs terminal-font mr-2">braian@portfolio:~$</span>
             <input
               ref={inputRef}
               type="text"

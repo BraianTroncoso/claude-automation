@@ -23,20 +23,20 @@ export default function Hero() {
       >
         <div>
           <span className="mga-kicker">
-            EducacionIT / {es ? "Detrás del estudio" : "Behind the studio"}
+            Braian Troncoso / {es ? "Sobre mí" : "About me"}
           </span>
           <h1 id="portfolio-title">
-            EducacionIT
+            Braian Troncoso
             <br />
-            <em>Automatización &amp; IA.</em>
+            <em>{es ? "Agentes con Claude." : "Agents with Claude."}</em>
           </h1>
           <p className="mga-founder-hero__role">
-            {es ? "Automatización, Datos & IA aplicada" : "Automation, Data & Applied AI"}
+            {es ? "Forward Deployed Engineer & Full Stack Developer" : "Forward Deployed Engineer & Full Stack Developer"}
           </p>
           <p className="mga-founder-hero__lead">
             {es
-              ? "Construimos sistemas de datos, productos de IA y equipos que convierten complejidad técnica en decisiones de negocio."
-              : "We build data systems, AI products and teams that turn technical complexity into business decisions."}
+              ? "Construyo sistemas de IA agéntica y doy la clase de Automatización con Claude y Claude Code en EducacionIT."
+              : "I build agentic AI systems and teach the Automation with Claude and Claude Code class at EducacionIT."}
           </p>
           <div className="mga-founder-hero__actions">
             <Link
@@ -44,7 +44,7 @@ export default function Hero() {
               className="mga-button mga-button--lime"
               onClick={() => events.consultingClick()}
             >
-              {es ? "Conocé el estudio" : "Explore the studio"}
+              {es ? "Conocé la clase" : "Explore the class"}
               <ArrowUpRight size={18} />
             </Link>
           </div>
@@ -53,7 +53,7 @@ export default function Hero() {
             aria-label={es ? "Perfiles profesionales" : "Professional profiles"}
           >
             <a
-              href="https://www.linkedin.com/company/educacionit/"
+              href="https://www.linkedin.com/in/braian-troncoso/"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -76,11 +76,11 @@ export default function Hero() {
           <dl className="mga-founder-facts">
             <div>
               <dt>{es ? "Foco" : "Focus"}</dt>
-              <dd>{es ? "Datos, IA y producto" : "Data, AI & product"}</dd>
+              <dd>{es ? "Agentes, MCP y producto" : "Agents, MCP & product"}</dd>
             </div>
             <div>
               <dt>{es ? "Base" : "Based in"}</dt>
-              <dd>Buenos Aires · {es ? "Remoto" : "Remote"}</dd>
+              <dd>Argentina · Brasil · {es ? "Remoto" : "Remote"}</dd>
             </div>
           </dl>
         </div>

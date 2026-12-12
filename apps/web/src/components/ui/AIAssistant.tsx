@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, ArrowUpRight, Mic, MicOff } from "lucide-react";
+import { X, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useAIAssistant } from "@/hooks/useAIAssistant";
 import { events } from "@/lib/gtag";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { openContactModal } from "@/components/shared/ContactModal";
 import Brand from "@/components/shared/Brand";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 /**
  * next/image doesn't prefix a manual `/public`-rooted src with basePath
@@ -20,88 +17,11 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const CLAUDE_ICON_SRC = `${BASE_PATH}/images/colaboradores/claude-icon.png`;
 
 export function AIAssistant() {
-  const { messages, isLoading, isOpen, sendMessage, setIsOpen } =
+  const { lang, isOpen, setIsOpen, currentNode, canGoBack, goTo, goBack, reset } =
     useAIAssistant();
-  const { lang } = useLanguage();
-  const [inputValue, setInputValue] = useState("");
-  const messagesViewportRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-
-  const [isListening, setIsListening] = useState(false);
-  const [hasSpeechSupport, setHasSpeechSupport] = useState(false);
-  const recognitionRef = useRef<any>(null);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const SpeechRecognition =
-        (window as any).SpeechRecognition ||
-        (window as any).webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        setHasSpeechSupport(true);
-        const rec = new SpeechRecognition();
-        rec.continuous = false;
-        rec.interimResults = false;
-        rec.lang = lang === "en" ? "en-US" : "es-ES";
-
-        rec.onstart = () => {
-          setIsListening(true);
-        };
-        rec.onend = () => {
-          setIsListening(false);
-        };
-        rec.onerror = () => {
-          events.appError(
-            "ai_assistant",
-            "speech_recognition",
-            "recognition_error",
-            true,
-            "cv"
-          );
-          setIsListening(false);
-        };
-        rec.onresult = (event: any) => {
-          const text = event.results[0][0].transcript;
-          if (text) {
-            setInputValue((prev) => (prev ? prev + " " + text : text));
-          }
-        };
-
-        recognitionRef.current = rec;
-      }
-    }
-  }, [lang]);
-
-  const toggleListening = () => {
-    if (!recognitionRef.current) return;
-    if (isListening) {
-      recognitionRef.current.stop();
-    } else {
-      try {
-        recognitionRef.current.start();
-      } catch {
-        events.appError(
-          "ai_assistant",
-          "speech_recognition_start",
-          "start_error",
-          true,
-          "cv"
-        );
-      }
-    }
-  };
-
-  const scrollToBottom = () => {
-    const viewport = messagesViewportRef.current;
-    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
-  }, [messages, isOpen]);
 
   const openAssistant = useCallback(() => {
     if (isOpen) return;
@@ -126,8 +46,9 @@ export function AIAssistant() {
       if (window.history.state?.mgaLayer === "assistant") {
         window.history.back();
       }
+      setTimeout(reset, 300);
     },
-    [setIsOpen]
+    [setIsOpen, reset]
   );
 
   useEffect(() => {
@@ -153,12 +74,9 @@ export function AIAssistant() {
     if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panelRef.current
-      ?.querySelector<HTMLInputElement>("input:not(:disabled)")
-      ?.focus();
+    panelRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      recognitionRef.current?.stop();
     };
   }, [isOpen]);
 
@@ -166,7 +84,7 @@ export function AIAssistant() {
     if (event.key !== "Tab") return;
     const controls = Array.from(
       panelRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not(:disabled), input:not(:disabled), [tabindex="0"]'
+        'a[href], button:not(:disabled), [tabindex="0"]'
       ) ?? []
     );
     const first = controls[0];
@@ -189,40 +107,12 @@ export function AIAssistant() {
     return () => window.removeEventListener("open-ai-assistant", handleOpen);
   }, [openAssistant]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (inputValue.trim() && !isLoading) {
-      sendMessage(inputValue);
-      setInputValue("");
-    }
-  };
-
   const handleOpenContact = () => {
     events.aiAssistantContactClick();
     openContactModal("ai_assistant");
   };
 
-  const renderMessageContent = (content: string) => {
-    const contactTagRegex = /\[ACTION:CONTACT\]/g;
-    const hasContact = contactTagRegex.test(content);
-    const cleanContent = content.replace(contactTagRegex, "").trim();
-
-    return (
-      <div className="mga-chat__content">
-        <div className="mga-chat__prose">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {cleanContent}
-          </ReactMarkdown>
-        </div>
-        {hasContact && (
-          <button onClick={handleOpenContact} className="mga-chat__contact">
-            <ArrowUpRight size={16} />
-            <span>{lang === "en" ? "Get in touch" : "Escribime"}</span>
-          </button>
-        )}
-      </div>
-    );
-  };
+  const isLeaf = !currentNode.children || currentNode.children.length === 0;
 
   return (
     <>
@@ -267,112 +157,71 @@ export function AIAssistant() {
               <header className="mga-chat__header">
                 <div className="mga-chat__heading">
                   <Brand compact />
-                  <span>{lang === "en" ? "Ask Claude" : "Preguntale a Claude"}</span>
+                  <span>{lang === "en" ? "Claude Academy Assistant" : lang === "pt" ? "Assistente da Claude Academy" : "Asistente de Claude Academy"}</span>
                 </div>
                 <h2 id="mga-chat-title" className="sr-only">
-                  {lang === "en" ? "Claude Academy assistant" : "Asistente de Claude Academy"}
+                  {lang === "en" ? "Claude Academy assistant" : lang === "pt" ? "Assistente da Claude Academy" : "Asistente de Claude Academy"}
                 </h2>
                 <button
                   className="mga-chat__icon-button"
                   type="button"
                   onClick={() => closeAssistant("button")}
                   aria-label={
-                    lang === "en" ? "Close assistant" : "Cerrar asistente"
+                    lang === "en" ? "Close assistant" : lang === "pt" ? "Fechar assistente" : "Cerrar asistente"
                   }
                 >
                   <X size={19} />
                 </button>
               </header>
 
-              <div ref={messagesViewportRef} className="mga-chat__body">
-                {messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`mga-chat__message${message.role === "user" ? " mga-chat__message--user" : ""}`}
-                  >
-                    <span className="mga-chat__message-label">
-                      {message.role === "user"
-                        ? lang === "en"
-                          ? "You"
-                          : "Vos"
-                        : "Claude"}
-                    </span>
-                    <div className="mga-chat__message-body">
-                      {message.role === "user" ? (
-                        <p>{message.content}</p>
-                      ) : (
-                        renderMessageContent(message.content)
+              <div className="mga-chat__body">
+                <div className="mga-chat__message">
+                  <span className="mga-chat__message-label">Claude</span>
+                  <div className="mga-chat__message-body">
+                    <div className="mga-chat__content">
+                      {currentNode.body && (
+                        <div className="mga-chat__prose">
+                          <p>{currentNode.body[lang]}</p>
+                        </div>
+                      )}
+
+                      {!isLeaf && (
+                        <div className="mga-chat__options">
+                          {currentNode.children!.map((child) => (
+                            <button
+                              key={child.id}
+                              type="button"
+                              className="mga-chat__option"
+                              onClick={() => goTo(child.id)}
+                            >
+                              {child.label[lang]}
+                              <ArrowUpRight size={14} />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {isLeaf && (
+                        <button onClick={handleOpenContact} className="mga-chat__contact">
+                          <ArrowUpRight size={16} />
+                          <span>
+                            {lang === "en" ? "Write to me directly" : lang === "pt" ? "Me escreva direto" : "Escribime directo"}
+                          </span>
+                        </button>
                       )}
                     </div>
                   </div>
-                ))}
-                {isLoading && (
-                  <div className="mga-chat__loading" role="status">
-                    <span />
-                    <span />
-                    <span />
-                    <span className="sr-only">
-                      {lang === "en"
-                        ? "Preparing a reply"
-                        : "Preparando una respuesta"}
-                    </span>
-                  </div>
-                )}
+                </div>
               </div>
 
-              <div className="mga-chat__composer">
-                <form onSubmit={handleSubmit}>
-                  {isListening ? (
-                    <div className="mga-chat__listening" role="status">
-                      {lang === "en" ? "Listening…" : "Escuchando…"}
-                      <span className="voice-wave">
-                        <span className="voice-bar" />
-                        <span className="voice-bar" />
-                        <span className="voice-bar" />
-                      </span>
-                    </div>
-                  ) : (
-                    <input
-                      type="text"
-                      maxLength={4000}
-                      value={inputValue}
-                      onChange={(event) => setInputValue(event.target.value)}
-                      aria-label={
-                        lang === "en" ? "Your message" : "Tu mensaje"
-                      }
-                      placeholder={
-                        lang === "en"
-                          ? "Write your question…"
-                          : "Escribí tu consulta…"
-                      }
-                      disabled={isLoading}
-                    />
-                  )}
-                  {hasSpeechSupport && (
-                    <button
-                      type="button"
-                      onClick={toggleListening}
-                      className={`mga-chat__icon-button${isListening ? " is-listening" : ""}`}
-                      aria-label={
-                        lang === "en" ? "Voice input" : "Entrada de voz"
-                      }
-                      aria-pressed={isListening}
-                    >
-                      {isListening ? <MicOff size={18} /> : <Mic size={18} />}
-                    </button>
-                  )}
-                  <button
-                    type="submit"
-                    className="mga-chat__send"
-                    disabled={!inputValue.trim() || isLoading}
-                    aria-label={
-                      lang === "en" ? "Send message" : "Enviar mensaje"
-                    }
-                  >
-                    <Send size={18} />
+              {canGoBack && (
+                <div className="mga-chat__composer">
+                  <button type="button" className="mga-chat__back" onClick={goBack}>
+                    <ArrowLeft size={16} />
+                    {lang === "en" ? "Back to menu" : lang === "pt" ? "Voltar ao menu" : "Volver al menú"}
                   </button>
-                </form>
-              </div>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
@@ -388,10 +237,14 @@ export function AIAssistant() {
           isOpen
             ? lang === "en"
               ? "Close Claude assistant"
-              : "Cerrar asistente de Claude"
+              : lang === "pt"
+                ? "Fechar assistente de Claude"
+                : "Cerrar asistente de Claude"
             : lang === "en"
               ? "Ask Claude"
-              : "Preguntale a Claude"
+              : lang === "pt"
+                ? "Pergunte ao Claude"
+                : "Preguntale a Claude"
         }
       >
         <span
@@ -404,7 +257,9 @@ export function AIAssistant() {
             <img src={CLAUDE_ICON_SRC} alt="" width={30} height={30} />
           )}
         </span>
-        <span>{lang === "en" ? "Ask Claude" : "Preguntale a Claude"}</span>
+        <span>
+          {lang === "en" ? "Ask Claude" : lang === "pt" ? "Pergunte ao Claude" : "Preguntale a Claude"}
+        </span>
       </button>
     </>
   );

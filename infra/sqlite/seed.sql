@@ -6,9 +6,9 @@
 
 -- cv_meta
 INSERT INTO cv_meta (id, name, title_es, title_en, email, phone, location, linkedin, github, twitter, ga4_id) VALUES
-  (1, 'EducacionIT', 'Automatización, IA y Data Analytics', 'Automation, AI and Data Analytics',
-   'troncosobraianaxel@gmail.com', NULL, 'Buenos Aires, Argentina',
-   'https://www.linkedin.com/company/educacionit/', 'https://github.com/BraianTroncoso', 'https://twitter.com/educacionit',
+  (1, 'Braian Troncoso', 'Forward Deployed Engineer & Full Stack Developer', 'Forward Deployed Engineer & Full Stack Developer',
+   'troncosobraianaxel@gmail.com', NULL, 'Argentina / Brasil',
+   'https://www.linkedin.com/in/braian-troncoso/', 'https://github.com/BraianTroncoso', 'https://twitter.com/educacionit',
    'G-DG0SLT5RY3');
 
 

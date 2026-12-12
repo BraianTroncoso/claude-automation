@@ -256,6 +256,40 @@ html body .mga-chat input {
 .mga-chat__contact:hover {
   background: var(--signal-surface-raised);
 }
+.mga-chat__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.mga-chat__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--signal-line-strong);
+  border-radius: 8px;
+  color: var(--signal-text);
+  font-size: 13px;
+  text-align: left;
+}
+.mga-chat__option:hover {
+  background: var(--signal-surface-raised);
+  border-color: var(--signal-blue);
+  color: var(--signal-blue);
+}
+.mga-chat__back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--signal-muted);
+  font-size: 13px;
+}
+.mga-chat__back:hover {
+  color: var(--signal-blue);
+}
 .mga-chat__composer {
   padding: 18px;
   border-top: 1px solid var(--signal-line);

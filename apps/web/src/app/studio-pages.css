@@ -457,7 +457,7 @@ html body .signal-tools-workspace {
   align-items: center;
 }
 .mga-founder-hero .mga-kicker {
-  color: var(--signal-muted);
+  color: var(--signal-dmeter-flash);
 }
 .mga-founder-hero h1 {
   font-size: clamp(45px, 5.5vw, 78px);
@@ -468,7 +468,12 @@ html body .signal-tools-workspace {
 }
 .mga-founder-hero h1 em {
   font-style: normal;
-  color: var(--mga-accent-text);
+  color: var(--signal-dmeter-flash);
+}
+/* /portfolio/ is Braian's own page: reuse Dmeter's accent on its section eyebrows. */
+.signal-about-v2 .signal-eyebrow,
+.signal-contact-v2 .signal-eyebrow {
+  color: var(--signal-dmeter-flash);
 }
 .mga-founder-hero__role {
   margin-top: 24px;

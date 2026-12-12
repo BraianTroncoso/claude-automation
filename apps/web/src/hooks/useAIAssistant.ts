@@ -1,92 +1,188 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { events } from '@/lib/gtag';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { Language } from '@/contexts/LanguageContext';
 
-export interface ChatMessage {
-    id: string;
-    role: 'user' | 'assistant';
-    content: string;
+type Localized = Record<Language, string>;
+
+export interface BotChild {
+  id: string;
+  label: Localized;
 }
 
-const WELCOME_MESSAGES: Record<Language, string> = {
-    es: '¡Hola! Soy el asistente de Claude Academy. Todavía no tengo un motor de IA propio conectado acá, pero preguntame igual: te voy a señalar la wiki de "Experto en IA" o la forma de contactar a Braian directo.\n\n¿En qué te puedo orientar?',
-    en: 'Hi! I\'m the Claude Academy assistant. I don\'t have my own AI backend wired up here yet, but ask away — I\'ll point you to the "AI Expert" wiki or to contacting Braian directly.\n\nHow can I help?',
-    pt: 'Olá! Sou o assistente da Claude Academy. Ainda não tenho um motor de IA próprio conectado aqui, mas pergunte do mesmo jeito: vou te indicar a wiki de "Especialista em IA" ou a forma de entrar em contato direto com o Braian.\n\nEm que posso te orientar?',
-};
+export interface BotNode {
+  id: string;
+  body?: Localized;
+  children?: BotChild[];
+}
 
-// This chat has no live AI backend yet — the previous one lived entirely on
-// EducacionIT's n8n infrastructure, which isn't ours to keep calling. Replies
-// are a static pointer to real resources (wiki, contact) until a backend of
-// our own is wired up.
-const STATIC_REPLY: Record<Language, string> = {
-    es: 'Buena pregunta. Por ahora soy una demo visual sin motor de IA propio conectado: no puedo responder eso en vivo. Mirá la wiki de "Experto en IA" (sección Mundo Claude) para los temas de Claude, o escribime directo y te respondo yo. [ACTION:CONTACT]',
-    en: "Good question. For now I'm a visual demo without a live AI backend, so I can't answer that directly. Check the \"AI Expert\" wiki (Mundo Claude section) for Claude-related topics, or reach out directly and I'll reply myself. [ACTION:CONTACT]",
-    pt: 'Boa pergunta. Por enquanto sou uma demo visual sem motor de IA próprio conectado: não consigo responder isso em tempo real. Confira a wiki de "Especialista em IA" (seção Mundo Claude) para os temas do Claude, ou me escreva direto que eu mesmo respondo. [ACTION:CONTACT]',
+const L = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
+
+/**
+ * Closed-option guide for the Claude Academy assistant: no free text, no
+ * network call, every answer is a fixed string we already wrote. The only
+ * escape hatch is the "write to me directly" button on every leaf, which
+ * opens the existing contact modal.
+ */
+export const BOT_TREE: Record<string, BotNode> = {
+  root: {
+    id: 'root',
+    body: L(
+      '¡Hola! Soy el asistente de Claude Academy. Elegí una opción para orientarte.',
+      "Hi! I'm the Claude Academy assistant. Pick an option to get oriented.",
+      'Olá! Sou o assistente da Claude Academy. Escolha uma opção para se orientar.'
+    ),
+    children: [
+      { id: 'aprender', label: L('📚 ¿Qué puedo aprender acá?', '📚 What can I learn here?', '📚 O que posso aprender aqui?') },
+      { id: 'seguir', label: L('🧭 ¿Cómo sigo?', '🧭 How do I continue?', '🧭 Como eu continuo?') },
+      { id: 'faq', label: L('🙋 Preguntas frecuentes', '🙋 Frequently asked questions', '🙋 Perguntas frequentes') },
+    ],
+  },
+
+  // ── Qué puedo aprender ──────────────────────────────────────────────
+  aprender: {
+    id: 'aprender',
+    body: L('Esto es lo que vas a encontrar en el sitio:', "Here's what you'll find on the site:", 'Isto é o que você vai encontrar no site:'),
+    children: [
+      { id: 'aprender_curso', label: L('¿De qué trata el curso?', 'What is the course about?', 'Do que se trata o curso?') },
+      { id: 'aprender_claude_code', label: L('¿Qué es Claude Code?', 'What is Claude Code?', 'O que é o Claude Code?') },
+      { id: 'aprender_mcp', label: L('¿Qué es MCP / agentes / RAG?', 'What is MCP / agents / RAG?', 'O que é MCP / agentes / RAG?') },
+      { id: 'aprender_mundo_claude', label: L('Mundo Claude (Chrome, Desktop, Meetings)', 'Claude World (Chrome, Desktop, Meetings)', 'Mundo Claude (Chrome, Desktop, Meetings)') },
+    ],
+  },
+  aprender_curso: {
+    id: 'aprender_curso',
+    body: L(
+      'Es la clase de Automatización con Claude y Claude Code de EducacionIT. Cada semana suma ejemplos reales, agentes y features hechas en vivo o por alumnos. Todo lo que ves en este sitio se construyó así.',
+      "It's EducacionIT's Automation with Claude and Claude Code class. Every week adds real examples, agents and features built live or by students. Everything on this site was built that way.",
+      'É a aula de Automação com Claude e Claude Code da EducacionIT. Toda semana soma exemplos reais, agentes e features feitas ao vivo ou por alunos. Tudo que você vê neste site foi construído assim.'
+    ),
+  },
+  aprender_claude_code: {
+    id: 'aprender_claude_code',
+    body: L(
+      'Es la CLI agéntica de Anthropic: lee tu repo, edita archivos y corre comandos desde la terminal. Tiene su propia entrada en la wiki, con cómo instalarlo.',
+      "It's Anthropic's agentic CLI: it reads your repo, edits files and runs commands from the terminal. It has its own wiki entry, with how to install it.",
+      'É a CLI agêntica da Anthropic: lê seu repositório, edita arquivos e roda comandos pelo terminal. Tem sua própria entrada na wiki, com o passo a passo de instalação.'
+    ),
+  },
+  aprender_mcp: {
+    id: 'aprender_mcp',
+    body: L(
+      'MCP conecta un modelo con tus herramientas (Gmail, GitHub, tu base de datos). Los agentes son flujos de IA que planifican y ejecutan tareas. RAG busca información relevante antes de responder. Las tres tienen su entrada corta en la wiki "Experto en IA".',
+      'MCP connects a model to your tools (Gmail, GitHub, your database). Agents are AI flows that plan and execute tasks. RAG looks up relevant information before answering. All three have a short entry in the "AI Expert" wiki.',
+      'MCP conecta um modelo às suas ferramentas (Gmail, GitHub, seu banco de dados). Agentes são fluxos de IA que planejam e executam tarefas. RAG busca informação relevante antes de responder. Os três têm uma entrada curta na wiki "Especialista em IA".'
+    ),
+  },
+  aprender_mundo_claude: {
+    id: 'aprender_mundo_claude',
+    body: L(
+      'Es la sección de la wiki sobre el resto del ecosistema Claude: Claude Code, Claude en Chrome, Claude Desktop y Claude Meetings. Cada una con fuentes oficiales.',
+      "It's the wiki section about the rest of the Claude ecosystem: Claude Code, Claude in Chrome, Claude Desktop and Claude Meetings. Each with official sources.",
+      'É a seção da wiki sobre o resto do ecossistema Claude: Claude Code, Claude no Chrome, Claude Desktop e Claude Meetings. Cada uma com fontes oficiais.'
+    ),
+  },
+
+  // ── Cómo sigo ────────────────────────────────────────────────────────
+  seguir: {
+    id: 'seguir',
+    body: L('Depende de dónde arranques:', 'Depends on where you start:', 'Depende de onde você começa:'),
+    children: [
+      { id: 'seguir_nuevo', label: L('Soy nuevo, ¿por dónde arranco?', "I'm new, where do I start?", 'Sou novo, por onde começo?') },
+      { id: 'seguir_proyecto', label: L('Quiero sumar mi proyecto', 'I want to add my project', 'Quero adicionar meu projeto') },
+    ],
+  },
+  seguir_nuevo: {
+    id: 'seguir_nuevo',
+    body: L(
+      'Tres pasos: 1) mirá la wiki "Experto en IA" para los conceptos base, 2) leé un par de notas del blog, 3) instalá Claude Code y probalo en un repo chico tuyo.',
+      "Three steps: 1) check the \"AI Expert\" wiki for the base concepts, 2) read a couple of blog posts, 3) install Claude Code and try it on one of your own small repos.",
+      'Três passos: 1) veja a wiki "Especialista em IA" para os conceitos base, 2) leia algumas notas do blog, 3) instale o Claude Code e teste em um repositório pequeno seu.'
+    ),
+  },
+  seguir_proyecto: {
+    id: 'seguir_proyecto',
+    body: L(
+      'Dos formas: contá quién sos en /comunidad/, o subí un proyecto o feature que hayas hecho con Claude siguiendo la plantilla de proyectos-alumnos. Las dos terminan en un PR.',
+      'Two ways: tell us who you are in /comunidad/, or submit a project or feature you built with Claude following the proyectos-alumnos template. Both end in a PR.',
+      'Duas formas: conte quem você é em /comunidad/, ou envie um projeto ou feature que você fez com Claude seguindo o modelo de proyectos-alumnos. As duas terminam em um PR.'
+    ),
+  },
+
+  // ── FAQ ──────────────────────────────────────────────────────────────
+  faq: {
+    id: 'faq',
+    children: [
+      { id: 'faq_programar', label: L('¿Necesito saber programar?', 'Do I need to know how to code?', 'Preciso saber programar?') },
+      { id: 'faq_gratis', label: L('¿Es gratis?', 'Is it free?', 'É grátis?') },
+      { id: 'faq_contenido', label: L('¿Dónde veo el contenido de la clase?', 'Where do I see the class content?', 'Onde vejo o conteúdo da aula?') },
+      { id: 'faq_contacto', label: L('¿Cómo contacto a Braian?', 'How do I contact Braian?', 'Como eu contato o Braian?') },
+    ],
+  },
+  faq_programar: {
+    id: 'faq_programar',
+    body: L(
+      'Ayuda tener una base, pero Claude Code está pensado para acompañarte incluso si recién arrancás. Lo mejor es probarlo directo.',
+      "It helps to have some base, but Claude Code is designed to work with you even if you're just starting out. Best is to try it directly.",
+      'Ajuda ter uma base, mas o Claude Code foi pensado para te acompanhar mesmo se você está começando agora. O melhor é testar direto.'
+    ),
+  },
+  faq_gratis: {
+    id: 'faq_gratis',
+    body: L(
+      'Este repo y la wiki son gratis y abiertos. Claude Code necesita una cuenta de Claude (tiene plan gratuito limitado y planes pagos).',
+      'This repo and the wiki are free and open. Claude Code needs a Claude account (there is a limited free plan and paid plans).',
+      'Este repositório e a wiki são gratuitos e abertos. O Claude Code precisa de uma conta Claude (tem plano gratuito limitado e planos pagos).'
+    ),
+  },
+  faq_contenido: {
+    id: 'faq_contenido',
+    body: L(
+      'Todo lo de la clase vive en este sitio: blog, wiki y comunidad. No hay un campus aparte.',
+      'Everything from the class lives on this site: blog, wiki and community. There is no separate campus.',
+      'Tudo da aula vive neste site: blog, wiki e comunidade. Não existe um campus separado.'
+    ),
+  },
+  faq_contacto: {
+    id: 'faq_contacto',
+    body: L(
+      'Con el botón de abajo, directo a mi email.',
+      'With the button below, straight to my email.',
+      'Com o botão abaixo, direto para o meu email.'
+    ),
+  },
 };
 
 export function useAIAssistant() {
-    const { lang } = useLanguage();
-    const [messages, setMessages] = useState<ChatMessage[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
+  const { lang } = useLanguage();
+  const [isOpen, setIsOpen] = useState(false);
+  const [history, setHistory] = useState<string[]>(['root']);
 
-    const hasInitialized = useRef(false);
-    const currentLang = useRef(lang);
+  const currentNode = useMemo(
+    () => BOT_TREE[history[history.length - 1]] ?? BOT_TREE.root,
+    [history]
+  );
 
-    useEffect(() => {
-        if (!hasInitialized.current) {
-            setMessages([{ id: 'welcome-1', role: 'assistant', content: WELCOME_MESSAGES[lang] }]);
-            hasInitialized.current = true;
-            currentLang.current = lang;
-        }
-    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const goTo = useCallback((id: string) => {
+    if (!BOT_TREE[id]) return;
+    events.aiAssistantMessageSent(id.length);
+    setHistory((prev) => [...prev, id]);
+  }, []);
 
-    // When language changes, reset the chat with updated messages
-    useEffect(() => {
-        if (hasInitialized.current && lang !== currentLang.current) {
-            currentLang.current = lang;
-            setMessages([{ id: 'welcome-1', role: 'assistant', content: WELCOME_MESSAGES[lang] }]);
-        }
-    }, [lang]);
+  const goBack = useCallback(() => {
+    setHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
+  }, []);
 
-    useEffect(() => {
-        if (isOpen) {
-            events.aiAssistantOpen();
-        }
-    }, [isOpen]);
+  const reset = useCallback(() => setHistory(['root']), []);
 
-    const sendMessage = useCallback(async (content: string) => {
-        if (!content.trim()) return;
-
-        const safeContent = content.trim().slice(0, 4_000);
-        events.aiAssistantMessageSent(safeContent.length);
-
-        const userMessage: ChatMessage = {
-            id: Date.now().toString(),
-            role: 'user',
-            content: safeContent,
-        };
-
-        setMessages(prev => [...prev, userMessage]);
-        setIsLoading(true);
-
-        // Brief pause so the reply doesn't feel instant/canned.
-        await new Promise((resolve) => setTimeout(resolve, 350));
-
-        setMessages(prev => [...prev, {
-            id: (Date.now() + 1).toString(),
-            role: 'assistant',
-            content: STATIC_REPLY[currentLang.current],
-        }]);
-        setIsLoading(false);
-    }, []);
-
-    return {
-        messages,
-        isLoading,
-        isOpen,
-        sendMessage,
-        setIsOpen,
-    };
+  return {
+    lang,
+    isOpen,
+    setIsOpen,
+    currentNode,
+    canGoBack: history.length > 1,
+    goTo,
+    goBack,
+    reset,
+  };
 }

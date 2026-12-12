@@ -367,3 +367,18 @@
     display: none !important;
   }
 }
+
+/* Claude floating trigger: force the circular, transparent-background
+   variant to win over earlier .signal-assistant-trigger__icon rules
+   (studio-pages.css sets a blue background, studio-assistant.css squares
+   the border-radius) since this file loads last in layout.tsx. */
+.signal-assistant-trigger__icon--claude {
+  background: transparent;
+  border-radius: 50%;
+}
+.signal-assistant-trigger__icon--claude img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}

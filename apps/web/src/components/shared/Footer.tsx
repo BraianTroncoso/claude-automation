@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import Brand from "./Brand";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -10,14 +9,9 @@ import { CONSENT_SETTINGS_EVENT } from "./ConsentBanner";
 
 export default function Footer() {
   const { lang } = useLanguage();
-  const pathname = usePathname();
   const es = lang === "es";
   const home = localizePath("/", lang);
-  const portfolio = pathname.startsWith("/portfolio");
   const email = "troncosobraianaxel@gmail.com";
-  const linkedin = portfolio
-    ? "https://www.linkedin.com/company/educacionit/"
-    : "https://www.linkedin.com/company/educacionit";
 
   return (
     <footer className="mga-footer">
@@ -38,9 +32,15 @@ export default function Footer() {
           <div>
             <span>{es ? "La clase" : "The class"}</span>
             <Link href={`${home}#proyectos`}>{es ? "Proyectos" : "Work"}</Link>
-            <Link href="/portfolio/">
+            <Link href="/portfolio/">{es ? "Sobre mí" : "About me"}</Link>
+            <a
+              href="https://www.educacionit.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {es ? "Sobre EducacionIT" : "About EducacionIT"}
-            </Link>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
           <div>
             <span>{es ? "Para explorar" : "Explore"}</span>
@@ -61,19 +61,12 @@ export default function Footer() {
               {email}
               <ArrowUpRight size={14} />
             </a>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
-          <div>
-            <span>{es ? "Construido por" : "Built by"}</span>
             <a
               href="https://github.com/BraianTroncoso"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Braian Troncoso — GitHub
+              GitHub
               <ArrowUpRight size={14} />
             </a>
             <a

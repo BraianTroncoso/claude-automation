@@ -59,7 +59,7 @@ export default function Contact() {
         <div className="signal-chapter-heading">
           <span className="signal-eyebrow">06 / {lang === 'es' ? 'Contacto' : 'Contact'}</span>
           <h2>{lang === 'es' ? 'La próxima conversación puede empezar acá.' : 'The next conversation can start here.'}</h2>
-          <p>{lang === 'es' ? 'Liderazgo, arquitectura, datos o IA aplicada. Contanos qué decisión o sistema necesitás destrabar.' : 'Leadership, architecture, data or applied AI. Tell us what decision or system you need to unblock.'}</p>
+          <p>{lang === 'es' ? 'Agentes, arquitectura, datos o la clase de Claude Code. Contame qué necesitás destrabar.' : 'Agents, architecture, data or the Claude Code class. Tell me what you need to unblock.'}</p>
         </div>
 
         <div className="signal-contact-v2__grid">
@@ -68,7 +68,7 @@ export default function Contact() {
             {[
               { icon: <Mail size={18} />, label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
               { icon: <MapPin size={18} />, label: 'Buenos Aires, Argentina', href: null },
-              { icon: <Linkedin size={18} />, label: 'linkedin.com/company/educacionit', href: 'https://www.linkedin.com/company/educacionit/' },
+              { icon: <Linkedin size={18} />, label: 'linkedin.com/in/braian-troncoso', href: 'https://www.linkedin.com/in/braian-troncoso/' },
               { icon: <Github size={18} />, label: 'github.com/BraianTroncoso', href: 'https://github.com/BraianTroncoso' },
             ].map(({ icon, label, href }, i) => (
               <motion.div
