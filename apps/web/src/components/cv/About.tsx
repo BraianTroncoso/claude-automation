@@ -15,15 +15,15 @@ const MASCOT_SRC = `${BASE_PATH}/images/mascota/dmetercito.svg`;
 export default function About() {
   const { lang } = useLanguage();
   const profileSummary = {
-    es: 'Full Stack AI Engineer en Smartway, donde construí mi propio harness agéntico: orquestación multi-agente, memoria en capas y aprobación humana en cada acción con efecto, reutilizado en ~25 proyectos de clientes. Más de 5 años construyendo productos web end-to-end. Instructor de Automatización con Claude y Claude Code en EducacionIT.',
-    en: 'Full Stack AI Engineer at Smartway, where I built my own agentic harness: multi-agent orchestration, layered memory and human approval on every action with effect, reused across ~25 client projects. 5+ years building web products end-to-end. Claude & Claude Code Automation Instructor at EducacionIT.',
-    pt: 'Full Stack AI Engineer na Smartway, onde construí meu próprio harness agêntico: orquestração multi-agente, memória em camadas e aprovação humana em cada ação com efeito, reutilizado em ~25 projetos de clientes. Mais de 5 anos construindo produtos web de ponta a ponta. Instrutor de Automação com Claude e Claude Code na EducacionIT.',
+    es: 'Full Stack AI Engineer con más de 5 años de experiencia y más de 30 proyectos en distintas empresas, experto en llevar agentes de IA a producción y enseñar la mejor forma de desarrollar con ellas.',
+    en: 'Full Stack AI Engineer with 5+ years of experience and 30+ projects across different companies, an expert in taking AI agents to production and teaching the best way to build with them.',
+    pt: 'Full Stack AI Engineer com mais de 5 anos de experiência e mais de 30 projetos em empresas diferentes, especialista em levar agentes de IA para produção e ensinar a melhor forma de desenvolver com elas.',
   }[lang];
 
   const personalLine = {
-    es: 'Vive yendo y viniendo entre Argentina y Brasil, 100% remoto desde 2021. Entre clase y clase, practica inglés y portugués, y labura desde donde el momento lo permita.',
-    en: 'Splits time between Argentina and Brazil, fully remote since 2021. Between classes, practices English and Portuguese, and works from wherever the moment allows.',
-    pt: 'Vive entre a Argentina e o Brasil, 100% remoto desde 2021. Entre uma aula e outra, pratica inglês e português, e trabalha de onde o momento permitir.',
+    es: 'Vivo yendo y viniendo entre Argentina y Brasil, remoto desde hace varios años, practicando inglés y portugués en el camino.',
+    en: 'I split my time between Argentina and Brazil, remote for several years now, picking up English and Portuguese along the way.',
+    pt: 'Vivo indo e vindo entre a Argentina e o Brasil, remoto há vários anos, praticando inglês e português pelo caminho.',
   }[lang];
 
   const principles = {
@@ -63,15 +63,6 @@ export default function About() {
           <div className="signal-about-v2__statement">
             <p>{profileSummary}</p>
             <p>{personalLine}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={MASCOT_SRC}
-              alt=""
-              aria-hidden="true"
-              className="signal-about-mascot"
-              width={120}
-              height={138}
-            />
           </div>
           <div className="signal-principles">
             {principles.map(([number, title, body]) => (
@@ -80,6 +71,17 @@ export default function About() {
               </article>
             ))}
           </div>
+        </div>
+        <div className="signal-about-mascot-ledge">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={MASCOT_SRC}
+            alt=""
+            aria-hidden="true"
+            className="signal-about-mascot"
+            width={88}
+            height={101}
+          />
         </div>
       </motion.div>
     </section>

@@ -10,7 +10,7 @@ import { getAllProyectosAlumnos } from '@/lib/proyectosAlumnos';
 export const metadata: Metadata = buildLocalizedMetadata({
   path: '/comunidad/',
   locale: 'es',
-  title: 'Comunidad | EducacionIT Claude Academy',
+  title: 'Comunidad | EducacionIT Automatización con Claude',
   description:
     'Quiénes colaboran en este repo y qué construyeron con Claude y Claude Code: instructores, alumnos y sus features.',
 });

@@ -48,28 +48,28 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="mga-founder-hero__employer"
           >
-            {es ? "Trabajando en" : "Working at"}
+            <span>at</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={SMARTWAY_LOGO_DARK_BG}
               alt="Smartway"
-              width={81}
-              height={20}
+              width={113}
+              height={28}
               className="mga-founder-hero__employer-logo--dark"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={SMARTWAY_LOGO_LIGHT_BG}
               alt="Smartway"
-              width={81}
-              height={20}
+              width={113}
+              height={28}
               className="mga-founder-hero__employer-logo--light"
             />
           </a>
           <p className="mga-founder-hero__lead">
             {es
-              ? "Construyo sistemas de IA agéntica y doy la clase de Automatización con Claude y Claude Code en EducacionIT."
-              : "I build agentic AI systems and teach the Automation with Claude and Claude Code class at EducacionIT."}
+              ? "Construyo sistemas de IA agéntica, doy la clase de Automatización con Claude en EducacionIT, y ayudo a otros equipos de desarrollo a adoptar la IA de forma crítica y con buenas prácticas."
+              : "I build agentic AI systems, teach the Automation with Claude class at EducacionIT, and help other dev teams adopt AI critically, with good practices."}
           </p>
           <div className="mga-founder-hero__actions">
             <Link

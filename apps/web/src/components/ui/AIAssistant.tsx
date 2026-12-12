@@ -2,8 +2,8 @@
 
 import { useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useAIAssistant } from "@/hooks/useAIAssistant";
+import { X, ArrowLeft, ArrowUpRight, BookOpen, Compass, CircleHelp } from "lucide-react";
+import { useAIAssistant, type BotIcon } from "@/hooks/useAIAssistant";
 import { events } from "@/lib/gtag";
 import { openContactModal } from "@/components/shared/ContactModal";
 
@@ -14,6 +14,12 @@ import { openContactModal } from "@/components/shared/ContactModal";
  */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const CLAUDE_ICON_SRC = `${BASE_PATH}/images/colaboradores/claude-icon.png`;
+
+const OPTION_ICONS: Record<BotIcon, typeof BookOpen> = {
+  learn: BookOpen,
+  compass: Compass,
+  help: CircleHelp,
+};
 
 export function AIAssistant() {
   const { lang, isOpen, setIsOpen, currentNode, canGoBack, goTo, goBack, reset } =
@@ -155,10 +161,10 @@ export function AIAssistant() {
             >
               <header className="mga-chat__header">
                 <div className="mga-chat__heading">
-                  <span>{lang === "en" ? "Claude Academy Assistant" : lang === "pt" ? "Assistente da Claude Academy" : "Asistente de Claude Academy"}</span>
+                  <span>{lang === "en" ? "Automation with Claude Assistant" : lang === "pt" ? "Assistente de Automação com Claude" : "Asistente de Automatización con Claude"}</span>
                 </div>
                 <h2 id="mga-chat-title" className="sr-only">
-                  {lang === "en" ? "Claude Academy assistant" : lang === "pt" ? "Assistente da Claude Academy" : "Asistente de Claude Academy"}
+                  {lang === "en" ? "Automation with Claude assistant" : lang === "pt" ? "Assistente de Automação com Claude" : "Asistente de Automatización con Claude"}
                 </h2>
                 <button
                   className="mga-chat__icon-button"
@@ -185,17 +191,23 @@ export function AIAssistant() {
 
                       {!isLeaf && (
                         <div className="mga-chat__options">
-                          {currentNode.children!.map((child) => (
-                            <button
-                              key={child.id}
-                              type="button"
-                              className="mga-chat__option"
-                              onClick={() => goTo(child.id)}
-                            >
-                              {child.label[lang]}
-                              <ArrowUpRight size={14} />
-                            </button>
-                          ))}
+                          {currentNode.children!.map((child) => {
+                            const OptionIcon = child.icon ? OPTION_ICONS[child.icon] : null;
+                            return (
+                              <button
+                                key={child.id}
+                                type="button"
+                                className="mga-chat__option"
+                                onClick={() => goTo(child.id)}
+                              >
+                                <span className="mga-chat__option-label">
+                                  {OptionIcon && <OptionIcon size={16} className="mga-chat__option-icon" />}
+                                  {child.label[lang]}
+                                </span>
+                                <ArrowUpRight size={14} />
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
 

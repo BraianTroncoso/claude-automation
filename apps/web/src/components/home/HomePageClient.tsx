@@ -14,17 +14,17 @@ function Hero() {
     <section className="mga-section mga-founder-hero mga-container" aria-labelledby="home-title">
       <div>
         <span className="mga-kicker">
-          EducacionIT / {es ? "Clase de Automatización" : "Automation class"}
+          EducacionIT / {es ? "Comunidad" : "Community"}
         </span>
         <h1 id="home-title">
           EducacionIT
           <br />
-          <em>Claude Academy.</em>
+          <em>{es ? "Automatización con Claude" : "Automation with Claude"}</em>
         </h1>
         <p className="mga-founder-hero__role">
           {es
-            ? "Repo vivo de la clase de Automatización con Claude y Claude Code"
-            : "Living repo for the Automation with Claude and Claude Code class"}
+            ? "El repo vivo de la clase, abierto a la comunidad."
+            : "The living repo for the class, open to the community."}
         </p>
         <p className="mga-founder-hero__lead">
           {es

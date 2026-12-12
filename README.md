@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/og.png" alt="EducacionIT Claude Academy" width="640" />
+  <img src="apps/web/public/og.png" alt="EducacionIT Automatización con Claude" width="640" />
 </p>
 
 <p align="center">
@@ -14,9 +14,9 @@
   <img src="https://img.shields.io/badge/idiomas-ES%20%C2%B7%20EN%20%C2%B7%20PT-4f6bff" alt="ES · EN · PT" />
 </p>
 
-# EducacionIT Claude Academy
+# EducacionIT Automatización con Claude
 
-Repo vivo de la clase de **Automatización con Claude y Claude Code** en EducacionIT. Cada clase suma algo nuevo: ejemplos, agentes, skills y features hechas por alumnos. La idea no es solo mirar el código — es forkearlo, romperlo, abrir un PR y aprender a usar Claude Code sobre un proyecto real, no sobre un tutorial de juguete.
+Repo vivo de la clase de **Automatización con Claude** en EducacionIT. Cada clase suma algo nuevo: ejemplos, agentes, skills y features hechas por alumnos. La idea no es solo mirar el código — es forkearlo, romperlo, abrir un PR y aprender a usar Claude Code sobre un proyecto real, no sobre un tutorial de juguete.
 
 Es un monorepo: el sitio del curso + dos sitios de clientes de ejemplo. Next.js 16, export estático, un único toolchain y lockfile para las tres apps.
 

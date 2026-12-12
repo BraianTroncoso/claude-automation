@@ -457,7 +457,7 @@ html body .signal-tools-workspace {
   align-items: center;
 }
 .mga-founder-hero .mga-kicker {
-  color: var(--signal-dmeter-flash);
+  color: var(--signal-muted);
 }
 .mga-founder-hero h1 {
   font-size: clamp(45px, 5.5vw, 78px);
@@ -468,14 +468,16 @@ html body .signal-tools-workspace {
 }
 .mga-founder-hero h1 em {
   font-style: normal;
-  color: var(--signal-dmeter-flash);
+  color: var(--mga-accent-text);
 }
-/* /portfolio/ is Braian's own page: reuse Dmeter's accent on its section eyebrows. */
+/* /portfolio/ is "Automatización con Claude" content: its section eyebrows use Claude's
+   own accent color, not Dmeter's — Dmeter's magenta stays reserved for an
+   explicit mention of dmeter.com.ar, which this page doesn't make. */
 .signal-about-v2 .signal-eyebrow,
 .signal-contact-v2 .signal-eyebrow,
 .signal-projects-v2 .signal-eyebrow,
 .signal-capability-v2 .signal-eyebrow {
-  color: var(--signal-dmeter-flash);
+  color: var(--mga-accent-text);
 }
 
 /* /portfolio/ typography annex: Dmeter pairs Manrope (body) with Space Grotesk
@@ -501,18 +503,31 @@ html body .signal-tools-workspace {
 }
 
 /* Dmetercito: Dmeter's own mascot (real artwork, not redrawn), reused here
-   as a signature next to Braian's bio. A single floating idle, not the full
-   walk/climb/wave scene that lives on dmeter.com.ar. */
+   as a signature standing on the chapter's own bottom border (same line that
+   already closes every /portfolio/ section) — not a stub line of its own
+   floating mid-column, and not detached in open whitespace either, the way
+   it stands on the footer's seam on dmeter.com.ar. A subtle in-place
+   "breathe", not the full walk/climb/wave scene that lives on dmeter.com.ar. */
+.signal-about-v2 {
+  position: relative;
+}
+.signal-about-mascot-ledge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 96px;
+}
 .signal-about-mascot {
   display: block;
-  width: 96px;
+  width: 88px;
   height: auto;
-  margin-top: 28px;
-  animation: signal-mascot-float 4.5s ease-in-out infinite;
+  margin: 0 auto;
+  transform-origin: bottom center;
+  animation: signal-mascot-breathe 3.6s ease-in-out infinite;
 }
-@keyframes signal-mascot-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-8px) rotate(2deg); }
+@keyframes signal-mascot-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
 }
 @media (prefers-reduced-motion: reduce) {
   .signal-about-mascot { animation: none; }
@@ -536,10 +551,10 @@ html body .signal-tools-workspace {
   transition: border-color 160ms ease;
 }
 .signal-principles article:hover {
-  border-color: var(--signal-dmeter-flash);
+  border-color: var(--mga-accent-text);
 }
 .signal-principles article > span {
-  color: var(--signal-dmeter-flash);
+  color: var(--mga-accent-text);
   font-family: var(--signal-display);
   font-size: 13px;
   font-weight: 600;
@@ -567,7 +582,7 @@ html body .signal-tools-workspace {
   color: var(--signal-text);
 }
 .mga-founder-hero__employer img {
-  height: 18px;
+  height: 28px;
   width: auto;
 }
 /* Dark theme (default) shows the white wordmark; light theme shows the color one. */

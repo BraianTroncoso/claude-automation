@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, Brain, Languages, Bot, Gamepad2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePath } from "@/lib/i18n-routes";
 
 interface FeaturedProject {
   slug: string;
@@ -95,10 +97,10 @@ export default function ClientPortfolio() {
         <p>
           {es
             ? "Algunos proyectos propios de Braian Troncoso (el instructor de esta clase). Más en "
-            : "A few of Braian Troncoso's own projects (he's the instructor of this class). More at "}
-          <a className="mga-dmeter-link" href="https://dmeter.com.ar/" target="_blank" rel="noopener noreferrer">
-            dmeter.com.ar
-          </a>
+            : "A few of Braian Troncoso's own projects (he's the instructor of this class). More on "}
+          <Link className="mga-work__more-link" href={localizePath("/portfolio/", lang)}>
+            {es ? "su portfolio" : "his portfolio"}
+          </Link>
           .
         </p>
       </div>

@@ -1,7 +1,7 @@
 {
   "name": "educacionit-claude-academy",
   "version": "4.0.0",
-  "description": "EducacionIT Claude Academy — teaching repo for the \"Automatización con Claude y Claude Code\" course. Next.js 16+ static monorepo: course site plus two example client sites.",
+  "description": "EducacionIT Automatización con Claude — teaching repo for the \"Automatización con Claude\" course. Next.js 16+ static monorepo: course site plus two example client sites.",
   "author": "EducacionIT",
   "license": "UNLICENSED",
   "homepage": "https://braiantroncoso.github.io/curso-claude-code-educacionit/",

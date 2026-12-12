@@ -3,8 +3,8 @@
  * from the official asset served on educacionit.com — see
  * public/logos/educacionit-wordmark.svg). Do not recolor or merge it with
  * other text: this is a third party's trademark, not ours to restyle.
- * "Claude Academy" is a separate, plain-text label next to it, not part of
- * the mark itself.
+ * "Automatización con Claude" is a separate, plain-text label next to it,
+ * not part of the mark itself.
  */
 export default function Brand({ compact = false }: { compact?: boolean }) {
   return (
@@ -25,7 +25,7 @@ export default function Brand({ compact = false }: { compact?: boolean }) {
         <path d="M122.279 26.7633V11.8986H126.078V13.9577C126.877 12.5192 128.676 11.4755 130.789 11.4755C132.417 11.4755 133.816 12.0114 134.959 13.0833C136.101 14.1551 136.672 15.6782 136.672 17.6527V26.7351H132.788V18.7245C132.788 16.3552 131.532 15.0295 129.619 15.0295C127.534 15.0295 126.163 16.5808 126.163 18.7809V26.7351H122.279V26.7633Z" fill="#0A2FF1" />
         <path d="M163.679 0.869995H146.448C143.87 0.869995 141.756 2.95899 141.756 5.50586V24.6502C141.756 26.0238 142.886 27.1685 144.305 27.1685H158.437C165.764 27.1685 168.37 21.2735 168.37 18.0398V5.50586C168.37 2.93038 166.285 0.869995 163.679 0.869995ZM150.357 22.0175H146.882V5.96372H150.357V22.0175ZM164.605 9.28322H160.088V22.0461H156.613V9.28322H152.124V5.96372H164.634V9.28322H164.605Z" fill="#0A2FF1" />
       </svg>
-      {!compact && <span className="mga-brand__descriptor">Claude Academy</span>}
+      {!compact && <span className="mga-brand__descriptor">Automatización con Claude</span>}
     </span>
   );
 }

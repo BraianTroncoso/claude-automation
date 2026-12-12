@@ -5,10 +5,10 @@ import { buildLocalizedMetadata } from "@/lib/localizedMetadata";
 export const metadata: Metadata = buildLocalizedMetadata({
   path: "/",
   locale: "en",
-  title: "EducacionIT Claude Academy | Automation with Claude and Claude Code",
+  title: "EducacionIT Automation with Claude",
   description:
-    "Living repo for EducacionIT's Automation with Claude and Claude Code class. Examples, agents, skills and projects built in class and by students.",
-  openGraphTitle: "EducacionIT Claude Academy",
+    "Living repo for EducacionIT's Automation with Claude class. Examples, agents, skills and projects built in class and by students.",
+  openGraphTitle: "EducacionIT Automation with Claude",
   openGraphDescription:
     "Every class adds something new: examples, student-built features and tools made with Claude.",
 });

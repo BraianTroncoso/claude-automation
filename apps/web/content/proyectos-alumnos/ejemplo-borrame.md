@@ -1,6 +1,6 @@
 ---
 title: "[Ejemplo] Borrá esta entrada y agregá la tuya"
-author: EducacionIT Claude Academy
+author: EducacionIT Automatización con Claude
 repo_link: https://github.com/BraianTroncoso/curso-claude-code-educacionit
 claude_feature: Skills
 date: 2026-12-10

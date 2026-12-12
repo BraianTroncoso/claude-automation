@@ -1,5 +1,5 @@
 /* TEAM */
-EducacionIT Claude Academy
+EducacionIT Automatización con Claude
 Instructor: Braian Troncoso
 Team profile: https://braiantroncoso.github.io/curso-claude-code-educacionit/portfolio/
 Contact: troncosobraianaxel [at] gmail.com
@@ -12,8 +12,8 @@ Repository: https://github.com/BraianTroncoso/curso-claude-code-educacionit
 Contact email: troncosobraianaxel@gmail.com
 
 /* WHAT IS THIS */
-Teaching monorepo for EducacionIT's "Automatización con Claude y Claude Code" course:
-- Course site: Claude Academy (blog, "Experto en IA" wiki, community, portfolio)
+Teaching monorepo for EducacionIT's "Automatización con Claude" course:
+- Course site: Automatización con Claude (blog, "Experto en IA" wiki, community, portfolio)
 - Neil Climatizadores client site (example)
 - El Portugués S.A. client site (example)
 
@@ -40,7 +40,7 @@ Neil Climatizadores: https://braiantroncoso.github.io/curso-claude-code-educacio
 El Portugués S.A.: https://braiantroncoso.github.io/curso-claude-code-educacionit/elportugues-site/
 
 /* SITE STRUCTURE */
-/                   → Claude Academy (home)
+/                   → Automatización con Claude (home)
 /portfolio/         → Instructor profile
 /blog/              → Technical blog
 /experto-ia/        → "Experto en IA" wiki (incl. Mundo Claude)

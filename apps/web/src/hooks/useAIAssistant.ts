@@ -5,9 +5,12 @@ import type { Language } from '@/contexts/LanguageContext';
 
 type Localized = Record<Language, string>;
 
+export type BotIcon = 'learn' | 'compass' | 'help';
+
 export interface BotChild {
   id: string;
   label: Localized;
+  icon?: BotIcon;
 }
 
 export interface BotNode {
@@ -19,7 +22,7 @@ export interface BotNode {
 const L = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
 
 /**
- * Closed-option guide for the Claude Academy assistant: no free text, no
+ * Closed-option guide for the Automation with Claude assistant: no free text, no
  * network call, every answer is a fixed string we already wrote. The only
  * escape hatch is the "write to me directly" button on every leaf, which
  * opens the existing contact modal.
@@ -28,14 +31,14 @@ export const BOT_TREE: Record<string, BotNode> = {
   root: {
     id: 'root',
     body: L(
-      '¡Hola! Soy el asistente de Claude Academy. Elegí una opción para orientarte.',
-      "Hi! I'm the Claude Academy assistant. Pick an option to get oriented.",
-      'Olá! Sou o assistente da Claude Academy. Escolha uma opção para se orientar.'
+      '¡Hola! Soy el asistente de Automatización con Claude. Elegí una opción para orientarte.',
+      "Hi! I'm the Automation with Claude assistant. Pick an option to get oriented.",
+      'Olá! Sou o assistente de Automação com Claude. Escolha uma opção para se orientar.'
     ),
     children: [
-      { id: 'aprender', label: L('📚 ¿Qué puedo aprender acá?', '📚 What can I learn here?', '📚 O que posso aprender aqui?') },
-      { id: 'seguir', label: L('🧭 ¿Cómo sigo?', '🧭 How do I continue?', '🧭 Como eu continuo?') },
-      { id: 'faq', label: L('🙋 Preguntas frecuentes', '🙋 Frequently asked questions', '🙋 Perguntas frequentes') },
+      { id: 'aprender', label: L('¿Qué puedo aprender acá?', 'What can I learn here?', 'O que posso aprender aqui?'), icon: 'learn' },
+      { id: 'seguir', label: L('¿Cómo sigo?', 'How do I continue?', 'Como eu continuo?'), icon: 'compass' },
+      { id: 'faq', label: L('Preguntas frecuentes', 'Frequently asked questions', 'Perguntas frequentes'), icon: 'help' },
     ],
   },
 
@@ -53,9 +56,9 @@ export const BOT_TREE: Record<string, BotNode> = {
   aprender_curso: {
     id: 'aprender_curso',
     body: L(
-      'Es la clase de Automatización con Claude y Claude Code de EducacionIT. Cada semana suma ejemplos reales, agentes y features hechas en vivo o por alumnos. Todo lo que ves en este sitio se construyó así.',
-      "It's EducacionIT's Automation with Claude and Claude Code class. Every week adds real examples, agents and features built live or by students. Everything on this site was built that way.",
-      'É a aula de Automação com Claude e Claude Code da EducacionIT. Toda semana soma exemplos reais, agentes e features feitas ao vivo ou por alunos. Tudo que você vê neste site foi construído assim.'
+      'Es la clase de Automatización con Claude de EducacionIT. Cada semana suma ejemplos reales, agentes y features hechas en vivo o por alumnos. Todo lo que ves en este sitio se construyó así.',
+      "It's EducacionIT's Automation with Claude class. Every week adds real examples, agents and features built live or by students. Everything on this site was built that way.",
+      'É a aula de Automação com Claude da EducacionIT. Toda semana soma exemplos reais, agentes e features feitas ao vivo ou por alunos. Tudo que você vê neste site foi construído assim.'
     ),
   },
   aprender_claude_code: {

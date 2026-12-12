@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Tag, Linkedin } from "lucide-react";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import ScrollTracker from "@/components/shared/ScrollTracker";
@@ -216,6 +216,16 @@ export default async function BlogPostPage({ params }: PageProps) {
             >
               Servicios →
             </Link>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics="blog_share_linkedin"
+              className="inline-flex items-center gap-1.5 text-sm text-sky-400 hover:text-sky-300 transition-colors"
+            >
+              <Linkedin size={14} />
+              Compartir en LinkedIn
+            </a>
           </div>
         </div>
       </article>

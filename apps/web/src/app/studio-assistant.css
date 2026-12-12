@@ -280,6 +280,18 @@ html body .mga-chat input {
   border-color: var(--signal-blue);
   color: var(--signal-blue);
 }
+.mga-chat__option-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mga-chat__option-icon {
+  flex: 0 0 auto;
+  color: var(--signal-muted);
+}
+.mga-chat__option:hover .mga-chat__option-icon {
+  color: var(--signal-blue);
+}
 .mga-chat__back {
   display: flex;
   align-items: center;

@@ -34,7 +34,7 @@ export default function Contact() {
     events.formSubmitAttempt('contact_portfolio', 'cv');
     setLoading(true);
     const subject = encodeURIComponent(
-      lang === 'es' ? 'Contacto desde Claude Academy' : 'Contact from Claude Academy'
+      lang === 'es' ? 'Contacto desde Automatización con Claude' : 'Contact from Automation with Claude'
     );
     const bodyLines = [
       form.name.trim() ? `${lang === 'es' ? 'Nombre' : 'Name'}: ${form.name.trim()}` : null,

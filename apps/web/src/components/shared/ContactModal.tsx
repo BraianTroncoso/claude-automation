@@ -145,7 +145,7 @@ export default function ContactModal() {
     setSending(true);
     events.formSubmitAttempt("contact_modal", source);
     const subject = encodeURIComponent(
-      lang === "es" ? "Contacto desde Claude Academy" : "Contact from Claude Academy"
+      lang === "es" ? "Contacto desde Automatización con Claude" : "Contact from Automation with Claude"
     );
     const bodyLines = [
       form.name.trim()

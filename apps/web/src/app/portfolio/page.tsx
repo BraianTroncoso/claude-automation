@@ -18,7 +18,7 @@ const personSchema = {
   name: "Braian Troncoso",
   jobTitle: "Forward Deployed Engineer & Full Stack Developer",
   description:
-    "Forward Deployed Engineer y Full Stack Developer enfocado en sistemas de IA agéntica. Instructor de Automatización con Claude y Claude Code en EducacionIT.",
+    "Forward Deployed Engineer y Full Stack Developer enfocado en sistemas de IA agéntica. Instructor de Automatización con Claude en EducacionIT.",
   url: PAGE_URL,
   image: `${SITE_URL}/images/colaboradores/braian-troncoso.webp`,
   email: "troncosobraianaxel@gmail.com",
@@ -49,16 +49,16 @@ const personSchema = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'Sobre mí | Braian Troncoso — EducacionIT Claude Academy' },
+  title: { absolute: 'Sobre mí | Braian Troncoso — EducacionIT Automatización con Claude' },
   description:
-    'Perfil de Braian Troncoso, instructor de Automatización con Claude y Claude Code en EducacionIT. Forward Deployed Engineer enfocado en agentes de IA, MCP y full-stack.',
+    'Perfil de Braian Troncoso, instructor de Automatización con Claude en EducacionIT. Forward Deployed Engineer enfocado en agentes de IA, MCP y full-stack.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     title: 'Sobre mí | Braian Troncoso',
     description:
-      'Forward Deployed Engineer enfocado en agentes de IA, MCP y full-stack. Instructor de Claude y Claude Code en EducacionIT.',
+      'Forward Deployed Engineer enfocado en agentes de IA, MCP y full-stack. Instructor de Automatización con Claude en EducacionIT.',
     url: PAGE_URL,
   },
 };

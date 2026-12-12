@@ -617,12 +617,12 @@ button {
 .mga-work {
   padding-top: 0;
 }
-/* Dmeter's real magenta (#F73D8F), scoped to Braian/Dmeter's own work only. */
+/* Claude's own accent (#da7756) — this section is Braian's Claude-built work. */
 .mga-work .signal-eyebrow {
-  color: var(--signal-dmeter-flash);
+  color: var(--mga-accent-text);
 }
-.mga-dmeter-link {
-  color: var(--signal-dmeter-flash) !important;
+.mga-work__more-link {
+  color: var(--mga-accent-text) !important;
   font-weight: 600;
 }
 .mga-work__grid {

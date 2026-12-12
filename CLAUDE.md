@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository overview
 
-**EducacionIT Claude Academy** — teaching repo for the "Automatización con Claude y Claude Code" course. npm-workspaces monorepo (`apps/*`) containing three independently deployed, statically exported Next.js 16 sites that share one toolchain and lockfile:
+**EducacionIT Automatización con Claude** — teaching repo for the "Automatización con Claude" course. npm-workspaces monorepo (`apps/*`) containing three independently deployed, statically exported Next.js 16 sites that share one toolchain and lockfile:
 
 | Workspace | Path | Deployed to | Purpose |
 | --- | --- | --- | --- |
-| `cv` | `apps/web/` | domain root | EducacionIT Claude Academy: course home, portfolio, blog, "Experto en IA" wiki, community (`/comunidad/`) |
+| `cv` | `apps/web/` | domain root | EducacionIT Automatización con Claude: course home, portfolio, blog, "Experto en IA" wiki, community (`/comunidad/`) |
 | `neil-landing` | `apps/neil/` | `/neil-site/` | Client landing page (Neil Climatizadores), multilingual |
 | `elportugues-landing` | `apps/el-portugues/` | `/elportugues-site/` | Client landing page (El Portugués) |
 
