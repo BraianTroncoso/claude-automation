@@ -13,7 +13,7 @@
     "sync-knowledge": "tsx scripts/sync-knowledge.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.112.0",
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/typography": "^0.5.19",
     "better-sqlite3": "^12.4.1",
     "chart.js": "^4.5.1",
