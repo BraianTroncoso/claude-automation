@@ -11,6 +11,15 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { localizePath } from "@/lib/i18n-routes";
 import { events } from "@/lib/gtag";
 
+/**
+ * next/image doesn't prefix a manual `/public`-rooted src with basePath
+ * when `images.unoptimized` is set (required for static export) — see
+ * apps/web/next.config.js. Same pattern as AIAssistant.tsx.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const SMARTWAY_LOGO_DARK_BG = `${BASE_PATH}/images/logos/smartway-white.webp`;
+const SMARTWAY_LOGO_LIGHT_BG = `${BASE_PATH}/images/logos/smartway.webp`;
+
 export default function Hero() {
   const { lang } = useLanguage();
   const es = lang === "es";
@@ -33,6 +42,30 @@ export default function Hero() {
           <p className="mga-founder-hero__role">
             {es ? "Forward Deployed Engineer & Full Stack Developer" : "Forward Deployed Engineer & Full Stack Developer"}
           </p>
+          <a
+            href="https://www.smartway.com.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mga-founder-hero__employer"
+          >
+            {es ? "Trabajando en" : "Working at"}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SMARTWAY_LOGO_DARK_BG}
+              alt="Smartway"
+              width={81}
+              height={20}
+              className="mga-founder-hero__employer-logo--dark"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SMARTWAY_LOGO_LIGHT_BG}
+              alt="Smartway"
+              width={81}
+              height={20}
+              className="mga-founder-hero__employer-logo--light"
+            />
+          </a>
           <p className="mga-founder-hero__lead">
             {es
               ? "Construyo sistemas de IA agéntica y doy la clase de Automatización con Claude y Claude Code en EducacionIT."

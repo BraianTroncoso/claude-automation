@@ -4,6 +4,14 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
+/**
+ * next/image doesn't prefix a manual `/public`-rooted src with basePath
+ * when `images.unoptimized` is set (required for static export) — see
+ * apps/web/next.config.js. Same pattern as AIAssistant.tsx.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const MASCOT_SRC = `${BASE_PATH}/images/mascota/dmetercito.svg`;
+
 export default function About() {
   const { lang } = useLanguage();
   const profileSummary = {
@@ -55,6 +63,15 @@ export default function About() {
           <div className="signal-about-v2__statement">
             <p>{profileSummary}</p>
             <p>{personalLine}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={MASCOT_SRC}
+              alt=""
+              aria-hidden="true"
+              className="signal-about-mascot"
+              width={120}
+              height={138}
+            />
           </div>
           <div className="signal-principles">
             {principles.map(([number, title, body]) => (

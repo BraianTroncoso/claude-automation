@@ -499,12 +499,81 @@ html body .signal-tools-workspace {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+
+/* Dmetercito: Dmeter's own mascot (real artwork, not redrawn), reused here
+   as a signature next to Braian's bio. A single floating idle, not the full
+   walk/climb/wave scene that lives on dmeter.com.ar. */
+.signal-about-mascot {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin-top: 28px;
+  animation: signal-mascot-float 4.5s ease-in-out infinite;
+}
+@keyframes signal-mascot-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-about-mascot { animation: none; }
+}
+
+/* Principles: distinct cards instead of a borderless divider list. */
+.signal-principles {
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.signal-principles article {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--signal-line);
+  border-radius: 10px;
+  background: var(--signal-surface);
+  transition: border-color 160ms ease;
+}
+.signal-principles article:hover {
+  border-color: var(--signal-dmeter-flash);
+}
+.signal-principles article > span {
+  color: var(--signal-dmeter-flash);
+  font-family: var(--signal-display);
+  font-size: 13px;
+  font-weight: 600;
+}
 .mga-founder-hero__role {
   margin-top: 24px;
   color: var(--signal-text);
   font-size: 15px;
   font-weight: 500;
 }
+.mga-founder-hero__employer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--signal-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.mga-founder-hero__employer:hover {
+  color: var(--signal-text);
+}
+.mga-founder-hero__employer img {
+  height: 18px;
+  width: auto;
+}
+/* Dark theme (default) shows the white wordmark; light theme shows the color one. */
+.mga-founder-hero__employer-logo--light { display: none; }
+html.light-mode .mga-founder-hero__employer-logo--dark { display: none; }
+html.light-mode .mga-founder-hero__employer-logo--light { display: inline-block; }
 .mga-founder-hero__lead {
   max-width: 570px;
   margin-top: 17px;
