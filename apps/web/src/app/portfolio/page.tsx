@@ -34,8 +34,8 @@ const personSchema = {
     "Multi-agent orchestration",
     "Python",
     "TypeScript",
-    "Data Engineering",
-    "Business Intelligence",
+    "Context Engineering",
+    "RAG",
   ],
   worksFor: {
     "@type": "Organization",
