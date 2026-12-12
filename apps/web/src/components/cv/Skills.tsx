@@ -44,7 +44,11 @@ export default function Skills() {
           })}
         </div>
 
-        <div className="signal-language-strip"><span>ES</span><strong>{lang === 'es' ? 'Español nativo' : 'Native Spanish'}</strong><span>EN</span><strong>English C1 · Advanced</strong></div>
+        <div className="signal-language-strip">
+          <span>ES</span><strong>{{ es: 'Español nativo', en: 'Native Spanish', pt: 'Espanhol nativo' }[lang]}</strong>
+          <span>EN</span><strong>{{ es: 'Inglés intermedio', en: 'Intermediate English', pt: 'Inglês intermediário' }[lang]}</strong>
+          <span>PT</span><strong>{{ es: 'Portugués intermedio', en: 'Intermediate Portuguese', pt: 'Português intermediário' }[lang]}</strong>
+        </div>
       </motion.div>
     </section>
   );

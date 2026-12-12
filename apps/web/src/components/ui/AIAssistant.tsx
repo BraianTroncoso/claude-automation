@@ -6,7 +6,6 @@ import { X, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useAIAssistant } from "@/hooks/useAIAssistant";
 import { events } from "@/lib/gtag";
 import { openContactModal } from "@/components/shared/ContactModal";
-import Brand from "@/components/shared/Brand";
 
 /**
  * next/image doesn't prefix a manual `/public`-rooted src with basePath
@@ -156,7 +155,6 @@ export function AIAssistant() {
             >
               <header className="mga-chat__header">
                 <div className="mga-chat__heading">
-                  <Brand compact />
                   <span>{lang === "en" ? "Claude Academy Assistant" : lang === "pt" ? "Assistente da Claude Academy" : "Asistente de Claude Academy"}</span>
                 </div>
                 <h2 id="mga-chat-title" className="sr-only">

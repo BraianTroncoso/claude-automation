@@ -16,9 +16,7 @@ const INITIAL_SHOW = 6;
  * Projects that have a page of their own on this site. The card keeps its repository link (the `link` column) and adds a link to the page,
  * so a visitor can read the detail without leaving. The key is the project's `link`; the path is locale-free (localizePath adds /en).
  */
-const DETAIL_PAGES: Record<string, string> = {
-  'https://github.com/BraianTroncoso/ia-suscription-router': '/recursos/ia-router/',
-};
+const DETAIL_PAGES: Record<string, string> = {};
 
 const FILTERS = [
   { id: 'all', es: 'Todos', en: 'All', pt: 'Todos', terms: [] },

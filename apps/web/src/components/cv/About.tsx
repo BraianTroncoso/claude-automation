@@ -7,9 +7,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 export default function About() {
   const { lang } = useLanguage();
   const profileSummary = {
-    es: 'Forward Deployed Engineer y Full Stack Developer con más de 5 años construyendo productos web end-to-end, hoy enfocado en sistemas de IA agéntica: orquestación multi-agente, servidores MCP propios, context engineering y evals. Construyó agentes con Claude en producción para reducir costos reales de operación. Instructor de Automatización con Claude y Claude Code en EducacionIT.',
-    en: 'Forward Deployed Engineer & Full Stack Developer with 5+ years building web products end-to-end, now focused on agentic AI systems: multi-agent orchestration, custom MCP servers, context engineering and evals. Built AI agents with Claude in production to cut real operating costs. Claude & Claude Code Automation Instructor at EducacionIT.',
-    pt: 'Forward Deployed Engineer e Full Stack Developer com mais de 5 anos construindo produtos web de ponta a ponta, hoje focado em sistemas de IA agêntica: orquestração multi-agente, servidores MCP próprios, context engineering e evals. Construiu agentes com Claude em produção para reduzir custos reais de operação. Instrutor de Automação com Claude e Claude Code na EducacionIT.',
+    es: 'Full Stack AI Engineer en Smartway, donde construí mi propio harness agéntico: orquestación multi-agente, memoria en capas y aprobación humana en cada acción con efecto, reutilizado en ~25 proyectos de clientes. Más de 5 años construyendo productos web end-to-end. Instructor de Automatización con Claude y Claude Code en EducacionIT.',
+    en: 'Full Stack AI Engineer at Smartway, where I built my own agentic harness: multi-agent orchestration, layered memory and human approval on every action with effect, reused across ~25 client projects. 5+ years building web products end-to-end. Claude & Claude Code Automation Instructor at EducacionIT.',
+    pt: 'Full Stack AI Engineer na Smartway, onde construí meu próprio harness agêntico: orquestração multi-agente, memória em camadas e aprovação humana em cada ação com efeito, reutilizado em ~25 projetos de clientes. Mais de 5 anos construindo produtos web de ponta a ponta. Instrutor de Automação com Claude e Claude Code na EducacionIT.',
   }[lang];
 
   const personalLine = {
@@ -20,19 +20,19 @@ export default function About() {
 
   const principles = {
     es: [
-      ['01', 'Ingeniería agéntica', 'Orquestación multi-agente, servidores MCP, tool calling, RAG, evals y human-in-the-loop.'],
-      ['02', 'Full-stack end-to-end', 'Desde el modelado de datos y la arquitectura de APIs hasta frontends en Vue/React y despliegues con Docker.'],
-      ['03', 'Calidad como hábito', 'TDD, tests automatizados, code reviews y CI/CD en cada entrega.'],
+      ['01', 'Agentes en producción', 'En Smartway construí el harness agéntico que uso para delegar en subagentes por capa (backend, QA, release), con memoria en 3 niveles y aprobación humana en todo lo que tiene efecto.'],
+      ['02', 'Herramientas propias', 'MyJarbis le da memoria persistente a Claude Code. Con esa misma base armé Jarbis, TakeClass y otros proyectos open source en github.com/BraianTroncoso.'],
+      ['03', 'Full-stack real', 'De los 25 proyectos de clientes en Smartway a stacks heterogéneos (NestJS, Next.js, Laravel, Go), con QA y CI/CD en cada entrega.'],
     ],
     en: [
-      ['01', 'Agentic engineering', 'Multi-agent orchestration, MCP servers, tool calling, RAG, evals and human-in-the-loop.'],
-      ['02', 'Full-stack ownership', 'From data modeling and API architecture to Vue/React frontends and Dockerized deployments.'],
-      ['03', 'Quality as a habit', 'TDD, test automation, code reviews and CI/CD on every delivery.'],
+      ['01', 'Agents in production', 'At Smartway I built the agentic harness I use to delegate to subagents by layer (backend, QA, release), with 3-tier memory and human approval on everything with an effect.'],
+      ['02', 'Tools I build myself', 'MyJarbis gives Claude Code persistent memory. On that same base I built Jarbis, TakeClass and other open source projects at github.com/BraianTroncoso.'],
+      ['03', 'Real full-stack', 'From 25 client projects at Smartway to heterogeneous stacks (NestJS, Next.js, Laravel, Go), with QA and CI/CD on every delivery.'],
     ],
     pt: [
-      ['01', 'Engenharia agêntica', 'Orquestração multi-agente, servidores MCP, tool calling, RAG, evals e human-in-the-loop.'],
-      ['02', 'Full-stack de ponta a ponta', 'Da modelagem de dados e arquitetura de APIs a frontends em Vue/React e deploys com Docker.'],
-      ['03', 'Qualidade como hábito', 'TDD, testes automatizados, code reviews e CI/CD em cada entrega.'],
+      ['01', 'Agentes em produção', 'Na Smartway construí o harness agêntico que uso para delegar a subagentes por camada (backend, QA, release), com memória em 3 níveis e aprovação humana em tudo que tem efeito.'],
+      ['02', 'Ferramentas próprias', 'O MyJarbis dá memória persistente ao Claude Code. Com essa mesma base criei o Jarbis, o TakeClass e outros projetos open source em github.com/BraianTroncoso.'],
+      ['03', 'Full-stack de verdade', 'Dos 25 projetos de clientes na Smartway a stacks heterogêneos (NestJS, Next.js, Laravel, Go), com QA e CI/CD em cada entrega.'],
     ],
   }[lang];
 

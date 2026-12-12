@@ -92,7 +92,7 @@ export function iaRouterSchemas(lang: Language) {
       url,
       inLanguage: lang,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
-      codeRepository: 'https://github.com/BraianTroncoso/ia-suscription-router',
+      codeRepository: 'https://github.com/Mgobeaalcoba/ia-suscription-router',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       author: { '@type': 'Organization', name: 'EducacionIT', url: SITE_URL },
       description: c.schemaDescription,
