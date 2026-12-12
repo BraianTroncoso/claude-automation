@@ -75,9 +75,9 @@ const og = Buffer.from(
     <rect width="1200" height="630" fill="#11161d"/>
     <text x="64" y="265" fill="#a4b1b4" font-family="Arial, sans-serif" font-size="21" letter-spacing="3">CURSO DE AUTOMATIZACIÓN CON IA</text>
     <text x="58" y="360" fill="#e4e9e6" font-family="Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">EducacionIT</text>
-    <text x="58" y="432" fill="#6f8bff" font-family="Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Claude Academy</text>
+    <text x="58" y="424" fill="#6f8bff" font-family="Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Automatización con Claude</text>
     <path d="M64 504h1072" stroke="#34424d"/>
-    <text x="64" y="555" fill="#a4b1b4" font-family="Arial, sans-serif" font-size="21">Automatización con Claude y Claude Code</text>
+    <text x="64" y="555" fill="#a4b1b4" font-family="Arial, sans-serif" font-size="21">Automatización con Claude</text>
     <text x="1010" y="555" fill="#6f8bff" font-family="Arial, sans-serif" font-size="21">educacionit.com ↗</text>
   </svg>`
 );
