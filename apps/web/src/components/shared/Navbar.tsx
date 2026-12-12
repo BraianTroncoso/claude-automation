@@ -25,17 +25,6 @@ const EXPLORE = [
     },
   },
   {
-    href: "/experto-ia/",
-    es: "Experto en IA",
-    en: "AI Expert",
-    pt: "Especialista em IA",
-    detail: {
-      es: "Wiki de tecnologías de IA",
-      en: "Wiki of AI technologies (Spanish)",
-      pt: "Wiki de tecnologias de IA (em espanhol)",
-    },
-  },
-  {
     href: "/comunidad/",
     es: "Comunidad",
     en: "Community",
