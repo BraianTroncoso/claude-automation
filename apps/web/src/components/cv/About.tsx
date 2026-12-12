@@ -30,17 +30,17 @@ export default function About() {
     es: [
       ['01', 'Agentes en producción', 'En Smartway construí el harness agéntico que uso para delegar en subagentes por capa (backend, QA, release), con memoria en 3 niveles y aprobación humana en todo lo que tiene efecto.'],
       ['02', 'Herramientas propias', 'MyJarbis le da memoria persistente a Claude Code. Con esa misma base armé Jarbis, TakeClass y otros proyectos open source en github.com/BraianTroncoso.'],
-      ['03', 'Full-stack real', 'De los 25 proyectos de clientes en Smartway a stacks heterogéneos (NestJS, Next.js, Laravel, Go), con QA y CI/CD en cada entrega.'],
+      ['03', 'Full-stack real', 'Más de 30 proyectos para distintos clientes en distintas empresas, con stacks heterogéneos (NestJS, Next.js, Laravel, Go), QA y CI/CD en cada entrega.'],
     ],
     en: [
       ['01', 'Agents in production', 'At Smartway I built the agentic harness I use to delegate to subagents by layer (backend, QA, release), with 3-tier memory and human approval on everything with an effect.'],
       ['02', 'Tools I build myself', 'MyJarbis gives Claude Code persistent memory. On that same base I built Jarbis, TakeClass and other open source projects at github.com/BraianTroncoso.'],
-      ['03', 'Real full-stack', 'From 25 client projects at Smartway to heterogeneous stacks (NestJS, Next.js, Laravel, Go), with QA and CI/CD on every delivery.'],
+      ['03', 'Real full-stack', '30+ projects for different clients across different companies, with heterogeneous stacks (NestJS, Next.js, Laravel, Go), QA and CI/CD on every delivery.'],
     ],
     pt: [
       ['01', 'Agentes em produção', 'Na Smartway construí o harness agêntico que uso para delegar a subagentes por camada (backend, QA, release), com memória em 3 níveis e aprovação humana em tudo que tem efeito.'],
       ['02', 'Ferramentas próprias', 'O MyJarbis dá memória persistente ao Claude Code. Com essa mesma base criei o Jarbis, o TakeClass e outros projetos open source em github.com/BraianTroncoso.'],
-      ['03', 'Full-stack de verdade', 'Dos 25 projetos de clientes na Smartway a stacks heterogêneos (NestJS, Next.js, Laravel, Go), com QA e CI/CD em cada entrega.'],
+      ['03', 'Full-stack de verdade', 'Mais de 30 projetos para diferentes clientes em diferentes empresas, com stacks heterogêneos (NestJS, Next.js, Laravel, Go), QA e CI/CD em cada entrega.'],
     ],
   }[lang];
 
