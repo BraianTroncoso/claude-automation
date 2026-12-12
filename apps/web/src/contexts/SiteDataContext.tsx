@@ -14,7 +14,6 @@ import type {
   CvMeta,
   CvAbout,
   TechStack,
-  BlogPostMeta,
 } from '@/lib/queries';
 
 export interface InitialSiteData {
@@ -22,8 +21,6 @@ export interface InitialSiteData {
   cvMeta: CvMeta | null;
   cvAbout: CvAbout | null;
   techStack: TechStack;
-  blogPosts: BlogPostMeta[];
-  blogCategories: string[];
 }
 
 export interface SiteData extends InitialSiteData {
@@ -38,8 +35,6 @@ const EMPTY: SiteData = {
   cvMeta: null,
   cvAbout: null,
   techStack: {},
-  blogPosts: [],
-  blogCategories: [],
   loading: false,
   error: null,
 };

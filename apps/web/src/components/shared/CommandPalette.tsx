@@ -10,9 +10,8 @@ import {
   MessageSquare, 
   Bot, 
   Calculator, 
-  Landmark, 
-  BookOpen, 
-  User, 
+  Landmark,
+  User,
   X,
   Sparkles
 } from 'lucide-react';
@@ -108,14 +107,6 @@ export default function CommandPalette() {
       labelEn: 'Go to Portfolio / CV',
       icon: <User className="w-4 h-4 text-indigo-400" />,
       action: () => navigateTo('/portfolio/'),
-    },
-    {
-      id: 'nav-blog',
-      category: 'navigation',
-      labelEs: 'Ir a Blog Técnico (Data Engineering)',
-      labelEn: 'Go to Technical Blog (Data Engineering)',
-      icon: <BookOpen className="w-4 h-4 text-emerald-400" />,
-      action: () => navigateTo('/blog/'),
     },
     {
       id: 'nav-experto-ia',

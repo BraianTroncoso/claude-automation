@@ -13,7 +13,7 @@ Contact email: troncosobraianaxel@gmail.com
 
 /* WHAT IS THIS */
 Teaching monorepo for EducacionIT's "Automatización con Claude" course:
-- Course site: Automatización con Claude (blog, "Experto en IA" wiki, community, portfolio)
+- Course site: Automatización con Claude ("Experto en IA" wiki, community, portfolio)
 - Neil Climatizadores client site (example)
 - El Portugués S.A. client site (example)
 
@@ -32,7 +32,7 @@ CI/CD: GitHub Actions (parallel per-app builds → assemble → deploy)
 
 /* TECHNOLOGIES — BACKEND & DATA */
 Database: SQLite, compiled at build time (better-sqlite3)
-Content: Markdown files (blog, wiki) + SQLite (structured content)
+Content: Markdown files (wiki) + SQLite (structured content)
 Source of truth: infra/sqlite/schema.sql + seed.sql (plain text, no server)
 
 /* CLIENT SITES */
@@ -42,7 +42,6 @@ El Portugués S.A.: https://braiantroncoso.github.io/curso-claude-code-educacion
 /* SITE STRUCTURE */
 /                   → Automatización con Claude (home)
 /portfolio/         → Instructor profile
-/blog/              → Technical blog
 /experto-ia/        → "Experto en IA" wiki (incl. Mundo Claude)
 /comunidad/         → Collaborators & student projects
 /agenthub/          → AI agent demo

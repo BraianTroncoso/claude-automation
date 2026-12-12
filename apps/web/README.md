@@ -1,6 +1,6 @@
 # EducacionIT web
 
-Sitio principal de EducacionIT: consulting, portfolio, blog y herramientas. Es un export estático de Next.js publicado en el dominio root.
+Sitio principal de EducacionIT: consulting, portfolio y herramientas. Es un export estático de Next.js publicado en el dominio root.
 
 Ejecutar siempre desde el root del repositorio:
 
@@ -10,7 +10,6 @@ npm run build
 ```
 
 - Rutas y UI: `src/`
-- Artículos: `content/posts/`
 - Assets desplegados en el root: `public/`
 - Configuración local: copiar `.env.example` a `.env.local`
 - `npm run build` ejecuta `prebuild` (sincroniza datos hipotecarios, PyPI e INDEC) y `postbuild` (declara `lang="en"` en el HTML exportado de `/en/...`)

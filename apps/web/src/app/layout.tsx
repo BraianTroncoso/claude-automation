@@ -14,8 +14,6 @@ import {
   fetchCvMeta,
   fetchCvAbout,
   fetchTechStack,
-  fetchBlogPosts,
-  fetchBlogCategories,
 } from "@/lib/queries";
 import "./globals.css";
 import "./signal.css";
@@ -68,7 +66,7 @@ const websiteSchema = {
   name: "EducacionIT Automatización con Claude",
   url: SITE_URL,
   description:
-    "Sitio del curso de Automatización con Claude de EducacionIT: proyectos de alumnos, blog técnico y wiki de IA.",
+    "Sitio del curso de Automatización con Claude de EducacionIT: proyectos de alumnos y wiki de IA.",
   publisher: {
     "@type": "Organization",
     name: "EducacionIT Automatización con Claude",
@@ -88,7 +86,7 @@ export const metadata: Metadata = {
     default: "EducacionIT Automatización con Claude",
     template: "%s | EducacionIT Automatización con Claude",
   },
-  description: "Curso de Automatización con Claude — EducacionIT. Proyectos de alumnos, blog técnico y wiki de IA.",
+  description: "Curso de Automatización con Claude — EducacionIT. Proyectos de alumnos y wiki de IA.",
   keywords: [
     "claude code",
     "automatización con claude",
@@ -111,7 +109,7 @@ export const metadata: Metadata = {
     siteName: "EducacionIT Automatización con Claude",
     title: "EducacionIT Automatización con Claude",
     description:
-      "Curso de Automatización con Claude — EducacionIT. Proyectos de alumnos, blog técnico y wiki de IA.",
+      "Curso de Automatización con Claude — EducacionIT. Proyectos de alumnos y wiki de IA.",
     images: [
       {
         url: `${SITE_URL}/og.png`,
@@ -155,15 +153,11 @@ export default async function RootLayout({
     cvMeta,
     cvAbout,
     techStack,
-    blogPosts,
-    blogCategories,
   ] = await Promise.all([
     fetchProjects(),
     fetchCvMeta(),
     fetchCvAbout(),
     fetchTechStack(),
-    fetchBlogPosts(),
-    fetchBlogCategories(),
   ]);
 
   return (
@@ -204,8 +198,6 @@ export default async function RootLayout({
                   cvMeta,
                   cvAbout,
                   techStack,
-                  blogPosts,
-                  blogCategories,
                 }}
               >
                 <div className="scroll-progress" />

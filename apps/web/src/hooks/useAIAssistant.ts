@@ -98,9 +98,9 @@ export const BOT_TREE: Record<string, BotNode> = {
   seguir_nuevo: {
     id: 'seguir_nuevo',
     body: L(
-      'Tres pasos: 1) mirá la wiki "Experto en IA" para los conceptos base, 2) leé un par de notas del blog, 3) instalá Claude Code y probalo en un repo chico tuyo.',
-      "Three steps: 1) check the \"AI Expert\" wiki for the base concepts, 2) read a couple of blog posts, 3) install Claude Code and try it on one of your own small repos.",
-      'Três passos: 1) veja a wiki "Especialista em IA" para os conceitos base, 2) leia algumas notas do blog, 3) instale o Claude Code e teste em um repositório pequeno seu.'
+      'Tres pasos: 1) mirá la wiki "Experto en IA" para los conceptos base, 2) sumate a la comunidad, 3) instalá Claude Code y probalo en un repo chico tuyo.',
+      "Three steps: 1) check the \"AI Expert\" wiki for the base concepts, 2) join the community, 3) install Claude Code and try it on one of your own small repos.",
+      'Três passos: 1) veja a wiki "Especialista em IA" para os conceitos base, 2) entre na comunidade, 3) instale o Claude Code e teste em um repositório pequeno seu.'
     ),
   },
   seguir_proyecto: {
@@ -141,9 +141,9 @@ export const BOT_TREE: Record<string, BotNode> = {
   faq_contenido: {
     id: 'faq_contenido',
     body: L(
-      'Todo lo de la clase vive en este sitio: blog, wiki y comunidad. No hay un campus aparte.',
-      'Everything from the class lives on this site: blog, wiki and community. There is no separate campus.',
-      'Tudo da aula vive neste site: blog, wiki e comunidade. Não existe um campus separado.'
+      'Todo lo de la clase vive en este sitio: wiki y comunidad. No hay un campus aparte.',
+      'Everything from the class lives on this site: wiki and community. There is no separate campus.',
+      'Tudo da aula vive neste site: wiki e comunidade. Não existe um campus separado.'
     ),
   },
   faq_contacto: {

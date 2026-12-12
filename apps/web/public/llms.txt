@@ -4,7 +4,7 @@
 
 ## About
 
-EducacionIT Automatización con Claude is the teaching repository for EducacionIT's course on Automation with Claude, instructed by Braian Troncoso. It grows class by class: examples, agents, skills and MCP integrations built live, plus features and tools contributed by students via pull requests. It also hosts a technical blog, an open "AI Expert" wiki, and a few free financial/data tools for Argentina.
+EducacionIT Automatización con Claude is the teaching repository for EducacionIT's course on Automation with Claude, instructed by Braian Troncoso. It grows class by class: examples, agents, skills and MCP integrations built live, plus features and tools contributed by students via pull requests. It also hosts an open "AI Expert" wiki, and a few free financial/data tools for Argentina.
 
 ## Expertise
 
@@ -46,34 +46,6 @@ EducacionIT Automatización con Claude is the teaching repository for EducacionI
 ## AI Expert Wiki
 
 - [Experto en IA](https://braiantroncoso.github.io/curso-claude-code-educacionit/experto-ia/) (Spanish): short wiki of emerging AI technologies (MCP, A2A, Agent Skills, agents, subagents, computer use, RAG, embeddings, context windows and prompt caching, reasoning models, open-weight models, prompt injection, and the "Mundo Claude" section on Claude Code, Claude in Chrome, Claude Desktop and Claude Meetings), each with category, adoption status, last review date and official sources.
-
-## Technical Blog
-
-- [Blog](https://braiantroncoso.github.io/curso-claude-code-educacionit/blog/): Technical articles on Data Engineering, Python, GenAI, BigQuery, LLMs — practical, real-world experience.
-
-### Recent Articles
-
-- How to optimize BigQuery queries at scale (at scale)
-- Automating income tax calculations with Python in Argentina
-- Common errors in data pipelines and how to fix them
-- IT salary negotiation in Argentina 2026
-- BigQuery cost optimization strategies
-- GenAI in production: a practical checklist
-- Airflow vs Prefect 2026: comprehensive comparison
-- Python async for data pipelines
-- Vector databases: a practical guide
-- dbt for analytics engineering
-- LangChain vs LlamaIndex: which to choose
-- Pandas vs Polars performance comparison
-- Streamlit for rapid dashboard development
-- Kafka basics for data engineers
-- Advanced ChatGPT API tips
-- Docker for data engineers
-- SQL window functions complete guide
-- Prompt engineering for productivity
-- Data quality with Great Expectations
-- Automating reports with Python
-- Embeddings explained simply
 
 ## Contact & Social
 

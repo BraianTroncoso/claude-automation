@@ -14,17 +14,6 @@ import { events } from "@/lib/gtag";
 
 const EXPLORE = [
   {
-    href: "/blog/",
-    es: "Ideas y artículos",
-    en: "Ideas & articles",
-    pt: "Ideias e artigos",
-    detail: {
-      es: "Lo que aprendemos al construir",
-      en: "What we learn by building",
-      pt: "O que aprendemos ao construir",
-    },
-  },
-  {
     href: "/recursos/",
     es: "Herramientas abiertas",
     en: "Open tools",

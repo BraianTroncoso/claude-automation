@@ -1,25 +1,11 @@
 import { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
-import fs from 'fs';
-import path from 'path';
 import { SITE_URL } from '@/lib/site';
 import { DASHBOARDS } from '@/lib/indec/types';
 import { getAllEntries } from '@/lib/wikiIa';
 
-function getBlogSlugs(): string[] {
-  try {
-    const postsDir = path.join(process.cwd(), 'content/posts');
-    const files = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md'));
-    return files.map((f) => f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, ''));
-  } catch {
-    return [];
-  }
-}
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const blogSlugs = getBlogSlugs();
-
   const staticRoutes: MetadataRoute.Sitemap = [
     ...DASHBOARDS.map(d => ({ url: `${SITE_URL}/recursos/${d.slug}/`, changeFrequency: 'daily' as const, priority: 0.7 })),
     {
@@ -103,12 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/blog/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
       url: `${SITE_URL}/recursos/`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -134,42 +114,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
-    {
-      url: `${SITE_URL}/blog/special/layoffs-genai/`,
-      lastModified: new Date('2026-04-03'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/blog/special/layoffs-genai/methodology/`,
-      lastModified: new Date('2026-04-03'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/blog/special/funnel-hipotecario-bna/`,
-      lastModified: new Date('2026-04-13'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/blog/special/funnel-hipotecario-bna/methodology/`,
-      lastModified: new Date('2026-04-13'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/blog/special/reqquest-3d/`,
-      lastModified: new Date('2026-04-03'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/blog/special/agentificacion/`,
-      lastModified: new Date('2026-10-17'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
   ];
 
   // "Experto en IA" wiki: Spanish only, lastModified comes from each entry's frontmatter.
@@ -189,12 +133,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${SITE_URL}/blog/${slug}/`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...wikiRoutes, ...blogRoutes];
+  return [...staticRoutes, ...wikiRoutes];
 }

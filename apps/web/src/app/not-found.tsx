@@ -19,7 +19,6 @@ const PAGES = [
   { href: "/", es: "Inicio", en: "Home", pt: "Início" },
   { href: "/experto-ia/", es: "Experto en IA", en: "AI Expert", pt: "Especialista em IA" },
   { href: "/comunidad/", es: "Comunidad", en: "Community", pt: "Comunidade" },
-  { href: "/blog/", es: "Ideas y artículos", en: "Ideas & articles", pt: "Ideias e artigos" },
   { href: "/recursos/", es: "Herramientas abiertas", en: "Open tools", pt: "Ferramentas abertas" },
 ];
 export default function NotFound() {

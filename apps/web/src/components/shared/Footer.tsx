@@ -44,9 +44,6 @@ export default function Footer() {
           </div>
           <div>
             <span>{es ? "Para explorar" : "Explore"}</span>
-            <Link href="/blog/">
-              {es ? "Ideas y artículos" : "Ideas & articles"}
-            </Link>
             <Link href="/recursos/">
               {es ? "Herramientas abiertas" : "Open tools"}
             </Link>

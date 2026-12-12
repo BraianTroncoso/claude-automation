@@ -7,7 +7,6 @@ import {
   Briefcase,
   Compass,
   MessageSquareText,
-  BookOpen,
   Wrench,
   Bot,
   UserRound,
@@ -32,13 +31,6 @@ const subscribeHash = (callback: () => void) => {
 const hashSnapshot = () => window.location.hash;
 const serverHash = () => "";
 const DESTINATIONS = [
-  {
-    href: "/blog/",
-    es: "Ideas y artículos",
-    en: "Ideas & articles",
-    pt: "Ideias e artigos",
-    icon: BookOpen,
-  },
   {
     href: "/recursos/",
     es: "Herramientas",
