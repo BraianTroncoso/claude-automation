@@ -4,10 +4,10 @@
   "description": "EducacionIT Automatización con Claude — teaching repo for the \"Automatización con Claude\" course. Next.js 16+ static monorepo: course site plus two example client sites.",
   "author": "EducacionIT",
   "license": "UNLICENSED",
-  "homepage": "https://braiantroncoso.github.io/curso-claude-code-educacionit/",
+  "homepage": "https://braiantroncoso.github.io/claude-automation/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BraianTroncoso/curso-claude-code-educacionit.git"
+    "url": "https://github.com/BraianTroncoso/claude-automation.git"
   },
   "workspaces": [
     "apps/*"

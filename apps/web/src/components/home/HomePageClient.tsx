@@ -42,7 +42,7 @@ function Hero() {
             <ArrowUpRight size={18} />
           </a>
           <a
-            href="https://github.com/BraianTroncoso/curso-claude-code-educacionit"
+            href="https://github.com/BraianTroncoso/claude-automation"
             target="_blank"
             rel="noopener noreferrer"
             className="mga-text-link"
