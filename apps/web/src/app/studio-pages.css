@@ -1957,3 +1957,41 @@ html body .btn-premium-primary:hover {
   background: var(--signal-primary-hover);
   color: var(--signal-on-primary);
 }
+
+/* Dmeter mention on /portfolio/: deliberately low-key, a line and a link,
+   not a chapter — much less vertical padding than the sections around it. */
+.signal-dmeter-v2 {
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+}
+.signal-dmeter-v2__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.signal-dmeter-v2__logo {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+}
+.signal-dmeter-v2__logo--light { display: none; }
+html.light-mode .signal-dmeter-v2__logo--dark { display: none; }
+html.light-mode .signal-dmeter-v2__logo--light { display: inline-block; }
+.signal-dmeter-v2__text {
+  color: var(--signal-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.signal-dmeter-v2__text a {
+  color: var(--signal-dmeter-flash);
+  font-weight: 600;
+  text-decoration: none;
+}
+.signal-dmeter-v2__text a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .signal-dmeter-v2 { padding-top: 28px !important; padding-bottom: 28px !important; }
+}

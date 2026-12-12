@@ -5,6 +5,7 @@ import ScrollTracker from '@/components/shared/ScrollTracker';
 import Hero from '@/components/cv/Hero';
 import About from '@/components/cv/About';
 import FilteredPortfolioSections from '@/components/cv/FilteredPortfolioSections';
+import Dmeter from '@/components/cv/Dmeter';
 import Contact from '@/components/cv/Contact';
 import Terminal from '@/components/cv/Terminal';
 import JsonLd from '@/components/shared/JsonLd';
@@ -73,6 +74,7 @@ export default function PortfolioPage() {
       <Terminal />
       <About />
       <FilteredPortfolioSections />
+      <Dmeter />
       <Contact />
       <Footer />
     </main>
