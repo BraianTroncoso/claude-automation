@@ -1150,7 +1150,8 @@ INSERT INTO projects (id, title_es, title_en, title_pt, description_es, descript
   (9, '[TrainMe] CLI para prepararte antes de una entrevista', '[TrainMe] A CLI to get ready before an interview', '[TrainMe] Um CLI para se preparar antes de uma entrevista', 'Carga tu perfil y el job posting, y arma un bloque de contexto listo para pegarle a Claude. MIT.', 'Loads your persona and the job posting, and builds a ready-to-paste context block for Claude. MIT.', 'Carrega seu perfil e a vaga, e monta um bloco de contexto pronto para colar no Claude. MIT.', 'https://github.com/BraianTroncoso/trainme', 8),
   (10, '[Nindo] Un pomodoro al lado de tu editor', '[Nindo] A pomodoro beside your editor', '[Nindo] Um pomodoro ao lado do seu editor', 'Tareas del día, una mascota que sube de nivel cuando terminás algo, y un reproductor discreto. PWA instalable, sin backend, nada sale del navegador.', 'Today''s tasks, a mascot that powers up when you finish, and a quiet player. Installable PWA, no backend, nothing leaves your browser.', 'Tarefas do dia, um mascote que evolui quando você termina algo, e um player discreto. PWA instalável, sem backend, nada sai do navegador.', 'https://github.com/BraianTroncoso/nindo', 9),
   (11, '[Collateral Health] Librería de dominio en TypeScript', '[Collateral Health] A TypeScript domain library', '[Collateral Health] Uma biblioteca de domínio em TypeScript', 'Librería de dominio pura y sin dependencias para evaluar el estado de un Collateral Arrangement. MIT.', 'A pure, zero-dependency TypeScript domain library to evaluate the health status of a Collateral Arrangement. MIT.', 'Uma biblioteca de domínio pura e sem dependências para avaliar o estado de um Collateral Arrangement. MIT.', 'https://github.com/BraianTroncoso/collateral-health', 10),
-  (12, '[Apotheosis] Un laboratorio de consciencia agéntica', '[Apotheosis] An agentic consciousness laboratory', '[Apotheosis] Um laboratório de consciência agêntica', 'Una civilización basada en agentes que forrajea, forma familias e inventa fe sin ningún guión, dentro de un mundo vivo.', 'An agent-based civilization that forages, raises families and invents faith with no script, inside a living world.', 'Uma civilização baseada em agentes que forrageia, forma famílias e inventa fé sem nenhum roteiro, dentro de um mundo vivo.', 'https://github.com/BraianTroncoso/apotheosis', 11);
+  (12, '[Apotheosis] Un laboratorio de consciencia agéntica', '[Apotheosis] An agentic consciousness laboratory', '[Apotheosis] Um laboratório de consciência agêntica', 'Una civilización basada en agentes que forrajea, forma familias e inventa fe sin ningún guión, dentro de un mundo vivo.', 'An agent-based civilization that forages, raises families and invents faith with no script, inside a living world.', 'Uma civilização baseada em agentes que forrageia, forma famílias e inventa fé sem nenhum roteiro, dentro de um mundo vivo.', 'https://github.com/BraianTroncoso/apotheosis', 11),
+  (13, '[LevelUp] Hábitos con filosofía estoica', '[LevelUp] Habits with stoic philosophy', '[LevelUp] Hábitos com filosofia estoica', 'App de hábitos diarios con autoevaluación honesta y chat en vivo con Marco Aurelio, Séneca y Epicteto. Trilingüe, funciona offline.', 'Daily habit tracker with an honest self-evaluation flow and live chat with Marcus Aurelius, Seneca and Epictetus. Trilingual, works offline.', 'App de hábitos diários com autoavaliação honesta e chat ao vivo com Marco Aurélio, Sêneca e Epicteto. Trilíngue, funciona offline.', 'https://level-up-xi-blush.vercel.app/', 12);
 
 
 -- project_tags
@@ -1188,7 +1189,10 @@ INSERT INTO project_tags (id, project_id, tag) VALUES
   (31, 11, 'Producto'),
   (32, 12, 'TypeScript'),
   (33, 12, 'AI'),
-  (34, 12, 'Experimento');
+  (34, 12, 'Experimento'),
+  (35, 13, 'TypeScript'),
+  (36, 13, 'Producto'),
+  (37, 13, 'AI');
 
 
 -- (consulting_packs/features/automations/case_studies removed with the

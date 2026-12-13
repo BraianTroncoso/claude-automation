@@ -53,7 +53,7 @@ const PROJECTS: FeaturedProject[] = [
     slug: "fracarg",
     name: "fracarg",
     kicker: "PHASER 3 / TYPESCRIPT",
-    href: "https://github.com/BraianTroncoso/fracarg",
+    href: "https://fracarg.pages.dev/",
     icon: Gamepad2,
     descriptionEs:
       "Remix argentino de un clásico de los 90, hecho con Phaser 3 y TypeScript.",
@@ -115,9 +115,13 @@ export default function ClientPortfolio() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={
-                es
-                  ? `Ver ${project.name} en GitHub (abre en otra pestaña)`
-                  : `View ${project.name} on GitHub (opens a new tab)`
+                project.href.includes("github.com")
+                  ? (es
+                      ? `Ver ${project.name} en GitHub (abre en otra pestaña)`
+                      : `View ${project.name} on GitHub (opens a new tab)`)
+                  : (es
+                      ? `Ver ${project.name} (abre en otra pestaña)`
+                      : `View ${project.name} (opens a new tab)`)
               }
             >
               <div className={`mga-work-card__visual mga-work-card__visual--${project.slug}`}>

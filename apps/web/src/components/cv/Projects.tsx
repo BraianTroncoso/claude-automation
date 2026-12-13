@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Github, Globe } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSiteData } from '@/contexts/SiteDataContext';
 import { events } from '@/lib/gtag';
@@ -144,7 +144,10 @@ export default function Projects() {
                     </Link>
                   )}
                   <a href={project.link} target="_blank" rel="noopener noreferrer" onClick={() => events.projectView(project.title[lang])} className="signal-project-card__link">
-                    <Github size={13} />{t('view_repo')}<ArrowUpRight size={14} />
+                    {project.link.includes('github.com')
+                      ? <><Github size={13} />{t('view_repo')}</>
+                      : <><Globe size={13} />{{ es: 'Ver demo', en: 'View demo', pt: 'Ver demo' }[lang]}</>}
+                    <ArrowUpRight size={14} />
                   </a>
                 </div>
               </div>
