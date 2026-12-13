@@ -5,7 +5,13 @@ import CopyCommand from '@/components/recursos/CopyCommand';
 import { localizePath } from '@/lib/i18n-routes';
 import type { Language } from '@/contexts/LanguageContext';
 
-const IMG = '/images/ia-router';
+/**
+ * next/image doesn't prefix a manual `/public`-rooted src with basePath
+ * when `images.unoptimized` is set (required for static export) — see
+ * apps/web/next.config.js. Same pattern as Hero.tsx.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const IMG = `${BASE_PATH}/images/ia-router`;
 const REPO = 'https://github.com/Mgobeaalcoba/ia-suscription-router';
 
 type Pair = { es: string; en: string; pt: string };
