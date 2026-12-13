@@ -419,7 +419,7 @@ export function Report({
       <div className="indec-report__heading">
         <div>
           <span className="signal-eyebrow">Lectura de tu selección</span>
-          <h2 id="indec-report-heading">Informe de resultados.</h2>
+          <h2 id="indec-report-heading">Informe de resultados</h2>
           <p>{context}</p>
         </div>
         <button type="button" className="indec-button" onClick={saveReport}>

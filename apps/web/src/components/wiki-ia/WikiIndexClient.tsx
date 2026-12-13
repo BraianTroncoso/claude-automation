@@ -42,7 +42,7 @@ export default function WikiIndexClient({
     <>
       <StudioPageIntro
         eyebrow="EducacionIT / Experto en IA"
-        title={<>La IA cambia rápido.<br /><em>Acá la explicamos simple.</em></>}
+        title={<>La IA cambia rápido<br /><em>Acá la explicamos simple</em></>}
         description="Una wiki breve de las tecnologías de IA que van saliendo: qué son, para qué sirven y dónde leer la fuente oficial. Cada entrada indica cuándo se revisó por última vez."
         aside={
           <div className="mga-page-count">
@@ -55,7 +55,7 @@ export default function WikiIndexClient({
 
       <section id="wiki" className="signal-editorial-index">
         <div className="signal-editorial-index__top">
-          <div><span className="signal-eyebrow">Wiki</span><h2>Tecnologías.</h2></div>
+          <div><span className="signal-eyebrow">Wiki</span><h2>Tecnologías</h2></div>
           <label className="signal-blog-search">
             <Search size={18} />
             <span className="sr-only">Buscar tecnologías</span>

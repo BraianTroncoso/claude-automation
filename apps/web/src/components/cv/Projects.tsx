@@ -64,7 +64,7 @@ export default function Projects() {
       >
         <div className="signal-chapter-heading">
           <span className="signal-eyebrow">03 / {{ es: 'Trabajo', en: 'Work', pt: 'Trabalho' }[lang]}</span>
-          <h2>{{ es: 'Productos, sistemas y experimentos.', en: 'Products, systems and experiments.', pt: 'Produtos, sistemas e experimentos.' }[lang]}</h2>
+          <h2>{{ es: 'Productos, sistemas y experimentos', en: 'Products, systems and experiments', pt: 'Produtos, sistemas e experimentos' }[lang]}</h2>
           <p>{{ es: 'Casos seleccionados donde la tecnología se traduce en una capacidad concreta.', en: 'Selected work where technology becomes a concrete capability.', pt: 'Casos selecionados onde a tecnologia se traduz em uma capacidade concreta.' }[lang]}</p>
         </div>
 

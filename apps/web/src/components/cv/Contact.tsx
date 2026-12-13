@@ -58,7 +58,7 @@ export default function Contact() {
       >
         <div className="signal-chapter-heading">
           <span className="signal-eyebrow">06 / {lang === 'es' ? 'Contacto' : 'Contact'}</span>
-          <h2>{lang === 'es' ? 'La próxima conversación puede empezar acá.' : 'The next conversation can start here.'}</h2>
+          <h2>{lang === 'es' ? 'La próxima conversación puede empezar acá' : 'The next conversation can start here'}</h2>
           <p>{lang === 'es' ? 'Agentes, arquitectura, datos o la clase de Claude Code. Contame qué necesitás destrabar.' : 'Agents, architecture, data or the Claude Code class. Tell me what you need to unblock.'}</p>
         </div>
 

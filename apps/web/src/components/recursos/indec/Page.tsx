@@ -51,7 +51,7 @@ export default function IndecPage({
           </div>
           <h1>
             {d.title}
-            <em>en perspectiva.</em>
+            <em>en perspectiva</em>
           </h1>
           <div className="indec-hero__bottom">
             <p>
@@ -109,7 +109,7 @@ export default function IndecPage({
 export function MissingData() {
   return (
     <section className="indec-empty">
-      <h2>La fuente todavía no tiene un snapshot disponible.</h2>
+      <h2>La fuente todavía no tiene un snapshot disponible</h2>
       <p>Volvé a consultar después de la próxima actualización de datos.</p>
       <a
         href="https://api.indec.gob.ar/"

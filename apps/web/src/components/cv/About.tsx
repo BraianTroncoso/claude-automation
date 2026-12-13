@@ -45,9 +45,9 @@ export default function About() {
   }[lang];
 
   const heading = {
-    es: { eyebrow: 'Perfil', title: 'Liderazgo técnico con mirada de producto.' },
-    en: { eyebrow: 'Profile', title: 'Technical leadership with a product mindset.' },
-    pt: { eyebrow: 'Perfil', title: 'Liderança técnica com visão de produto.' },
+    es: { eyebrow: 'Perfil', title: 'Liderazgo técnico con mirada de producto' },
+    en: { eyebrow: 'Profile', title: 'Technical leadership with a product mindset' },
+    pt: { eyebrow: 'Perfil', title: 'Liderança técnica com visão de produto' },
   }[lang];
 
   return (

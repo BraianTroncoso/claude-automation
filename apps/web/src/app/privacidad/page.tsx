@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <Navbar />
     <main id="main-content" className="signal-privacy">
       <div className="signal-privacy__eyebrow">EducacionIT / PRIVACIDAD</div>
-      <h1>Datos claros.<br /><span>Control en tus manos.</span></h1>
+      <h1>Datos claros<br /><span>Control en tus manos</span></h1>
       <p className="signal-privacy__lead">
         Esta política explica qué información se mide, para qué se usa y cómo podés cambiar tu elección.
       </p>

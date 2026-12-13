@@ -56,9 +56,9 @@ export default function MortgagePage() {
         eyebrow="EducacionIT / Herramientas financieras"
         title={
           <>
-            Tu próximo hogar.
+            Tu próximo hogar
             <br />
-            <em>Con los números claros.</em>
+            <em>Con los números claros</em>
           </>
         }
         description="Compará líneas hipotecarias UVA, estimá tu primera cuota y explorá los fondos iniciales y la evolución de la relación entre cuota e ingreso."

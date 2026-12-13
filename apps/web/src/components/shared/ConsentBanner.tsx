@@ -55,7 +55,7 @@ export default function ConsentBanner() {
     <section className="signal-consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" data-analytics-surface="consent_banner">
       <div className="signal-consent__copy">
         <span>Privacidad / medición</span>
-        <h2 id="consent-title">Vos elegís cómo medimos la experiencia.</h2>
+        <h2 id="consent-title">Vos elegís cómo medimos la experiencia</h2>
         <p>
           Las cookies analíticas ayudan a mejorar el sitio. Google Signals agrega medición entre dispositivos
           y personalización. Nunca enviamos a Analytics tu nombre, email ni mensajes.

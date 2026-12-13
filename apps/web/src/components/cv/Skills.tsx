@@ -24,7 +24,7 @@ export default function Skills() {
       <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }}>
         <div className="signal-chapter-heading">
           <span className="signal-eyebrow">05 / {lang === 'es' ? 'Capacidades' : 'Capabilities'}</span>
-          <h2>{lang === 'es' ? 'Profundidad técnica, amplitud de negocio.' : 'Technical depth, business breadth.'}</h2>
+          <h2>{lang === 'es' ? 'Profundidad técnica, amplitud de negocio' : 'Technical depth, business breadth'}</h2>
           <p>{lang === 'es' ? 'Seleccioná una tecnología para ver inmediatamente el trabajo que la demuestra.' : 'Select a technology to immediately see the work that demonstrates it.'}</p>
         </div>
 

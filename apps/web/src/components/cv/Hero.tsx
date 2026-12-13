@@ -37,7 +37,7 @@ export default function Hero() {
           <h1 id="portfolio-title">
             Braian Troncoso
             <br />
-            <em>{es ? "Agentes con Claude." : "Agents with Claude."}</em>
+            <em>{es ? "Agentes con Claude" : "Agents with Claude"}</em>
           </h1>
           <p className="mga-founder-hero__role">
             {es ? "Forward Deployed Engineer & Full Stack Developer" : "Forward Deployed Engineer & Full Stack Developer"}

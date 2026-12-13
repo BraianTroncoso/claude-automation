@@ -12,7 +12,7 @@ export const AGENTHUB_SIGNUP_URL = `${AGENTHUB_URL}/registro?utm_source=educacio
 export const AGENTHUB_HERO = {
   eyebrow: { es: 'EducacionIT AgentHub', en: 'EducacionIT AgentHub', pt: 'EducacionIT AgentHub' } as Copy,
   title: { es: 'Mirá cómo se arma un agente de IA,', en: 'See how an AI agent is built,', pt: 'Veja como se monta um agente de IA,' } as Copy,
-  emphasis: { es: 'y probalo en vivo.', en: 'and try it live.', pt: 'e teste ao vivo.' } as Copy,
+  emphasis: { es: 'y probalo en vivo', en: 'and try it live', pt: 'e teste ao vivo' } as Copy,
   subtitle: {
     es: 'Te contamos paso a paso cómo configuramos el Asistente de EducacionIT, el mismo que atiende en este sitio, con su conocimiento, su herramienta de cálculo y su base de datos. Al final de cada paso podés probar lo que se configuró.',
     en: 'We walk you through how we configured the EducacionIT Assistant, the same one that answers on this site, with its knowledge, its calculation tool and its database. After each step you can try what was configured.',

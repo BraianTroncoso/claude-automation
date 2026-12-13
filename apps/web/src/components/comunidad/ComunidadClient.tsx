@@ -37,7 +37,7 @@ export default function ComunidadClient({
     <>
       <StudioPageIntro
         eyebrow="EducacionIT / Comunidad"
-        title={<>Este repo lo construimos<br /><em>entre todos.</em></>}
+        title={<>Este repo lo construimos<br /><em>entre todos</em></>}
         description="Instructores, alumnos y colaboradores que fueron sumando a este repo, y las features que construyeron con Claude y Claude Code."
         aside={
           <div className="mga-page-count">
@@ -49,7 +49,7 @@ export default function ComunidadClient({
 
       <section id="colaboradores" className="signal-editorial-index">
         <div className="signal-editorial-index__top">
-          <div><span className="signal-eyebrow">Colaboradores</span><h2>Quién aportó.</h2></div>
+          <div><span className="signal-eyebrow">Colaboradores</span><h2>Quién aportó</h2></div>
         </div>
 
         <div className="signal-post-grid">
@@ -104,7 +104,7 @@ export default function ComunidadClient({
 
       <section id="proyectos-alumnos" className="signal-editorial-index">
         <div className="signal-editorial-index__top">
-          <div><span className="signal-eyebrow">Proyectos de alumnos</span><h2>Qué construyeron.</h2></div>
+          <div><span className="signal-eyebrow">Proyectos de alumnos</span><h2>Qué construyeron</h2></div>
         </div>
 
         <div className="signal-post-grid">

@@ -12,7 +12,7 @@ export default function OfflinePage() {
           <WifiOff size={16} />
           EducacionIT / Sin conexión
         </span>
-        <h1>Retomamos cuando vuelva la conexión.</h1>
+        <h1>Retomamos cuando vuelva la conexión</h1>
         <p>
           Podés volver a una sección visitada o reintentar cuando recuperes
           internet.
