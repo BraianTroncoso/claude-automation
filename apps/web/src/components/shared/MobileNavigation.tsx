@@ -8,7 +8,6 @@ import {
   Compass,
   MessageSquareText,
   Wrench,
-  Bot,
   UserRound,
   Search,
   Sparkles,
@@ -51,13 +50,6 @@ const DESTINATIONS = [
     en: "Community",
     pt: "Comunidade",
     icon: Users,
-  },
-  {
-    href: "/agenthub/",
-    es: "AgentHub",
-    en: "AgentHub",
-    pt: "AgentHub",
-    icon: Bot,
   },
   {
     href: "/portfolio/",

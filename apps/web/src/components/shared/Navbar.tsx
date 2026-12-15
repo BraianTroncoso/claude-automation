@@ -35,17 +35,6 @@ const EXPLORE = [
       pt: "Colaboradores e projetos dos alunos",
     },
   },
-  {
-    href: "/agenthub/",
-    es: "AgentHub",
-    en: "AgentHub",
-    pt: "AgentHub",
-    detail: {
-      es: "Agentes y flujos para explorar",
-      en: "Explore agents and workflows",
-      pt: "Agentes e fluxos para explorar",
-    },
-  },
 ];
 
 const LANGUAGE_OPTIONS = [
