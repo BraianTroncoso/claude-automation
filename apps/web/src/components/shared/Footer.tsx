@@ -50,6 +50,9 @@ export default function Footer() {
             <Link href="/experto-ia/">
               {es ? "Experto en IA" : "AI Expert"}
             </Link>
+            <Link href="/claude-skills/">
+              {es ? "Skills de Claude" : "Claude skills"}
+            </Link>
           </div>
           <div>
             <span>{es ? "Conversemos" : "Get in touch"}</span>

@@ -25,6 +25,17 @@ const EXPLORE = [
     },
   },
   {
+    href: "/claude-skills/",
+    es: "Skills de Claude",
+    en: "Claude skills",
+    pt: "Skills do Claude",
+    detail: {
+      es: "Catálogo para copiar y usar",
+      en: "Catalog to copy and use",
+      pt: "Catálogo para copiar e usar",
+    },
+  },
+  {
     href: "/comunidad/",
     es: "Comunidad",
     en: "Community",

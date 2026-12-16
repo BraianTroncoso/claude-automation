@@ -11,6 +11,7 @@ import {
   UserRound,
   Search,
   Sparkles,
+  Layers,
   Users,
   X,
   ArrowUpRight,
@@ -43,6 +44,13 @@ const DESTINATIONS = [
     en: "AI Expert",
     pt: "Especialista em IA",
     icon: Sparkles,
+  },
+  {
+    href: "/claude-skills/",
+    es: "Skills de Claude",
+    en: "Claude skills",
+    pt: "Skills do Claude",
+    icon: Layers,
   },
   {
     href: "/comunidad/",

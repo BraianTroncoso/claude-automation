@@ -802,6 +802,14 @@ html.light-mode .signal-terminal-dock__terminal {
 .signal-load-more:hover { border-color: var(--signal-cyan); color: var(--signal-cyan); }
 .signal-empty-state { border: 1px dashed var(--signal-line-strong); color: var(--signal-muted) !important; margin-top: 34px; padding: 48px; text-align: center; }
 
+.signal-skill-grid .signal-skill-card { min-height: 0; }
+.signal-skill-card h3 { margin-top: 20px; }
+.signal-skill-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; border-top: 1px solid var(--signal-line); padding-top: 16px; }
+.signal-skill-card__source { overflow: hidden; display: flex; align-items: center; gap: 5px; color: var(--signal-subtle); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.signal-skill-card__source:hover { color: var(--signal-cyan); }
+.signal-skill-card__action { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--signal-line-strong); border-radius: 8px; background: transparent; color: var(--signal-text); padding: 7px 12px; font: 600 11px/1 var(--signal-display); cursor: pointer; transition: color 160ms ease, border-color 160ms ease; }
+.signal-skill-card__action:hover { border-color: var(--signal-cyan); color: var(--signal-cyan); }
+
 .signal-tools-hero { max-width: 1280px; margin: 0 auto; padding: 150px 32px 72px !important; }
 .signal-tools-hero__grid { display: grid; grid-template-columns: 1.15fr .55fr; align-items: end; gap: 72px; }
 .signal-tools-hero h1 { color: var(--signal-text) !important; font-size: clamp(4rem, 7.6vw, 7.4rem) !important; line-height: .9 !important; letter-spacing: -.075em !important; }
