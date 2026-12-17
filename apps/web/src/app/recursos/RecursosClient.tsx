@@ -41,18 +41,23 @@ interface TabItem {
   icon: React.ReactNode;
   label: { es: string; en: string; pt: string };
   wide?: boolean;
+  /** Not shown in the picker for now, kept for a quick re-enable later. */
+  hidden?: boolean;
 }
 
 interface TabCategory {
   id: CategoryId;
   label: { es: string; en: string; pt: string };
   tabs: TabItem[];
+  /** Not shown in the picker for now, kept for a quick re-enable later. */
+  hidden?: boolean;
 }
 
 const TAB_CATEGORIES: TabCategory[] = [
   {
     id: "finance",
     label: { es: "Financieros", en: "Finance", pt: "Financeiros" },
+    hidden: true,
     tabs: [
       {
         id: "mortgages",
@@ -101,30 +106,35 @@ const TAB_CATEGORIES: TabCategory[] = [
         icon: <Share2 size={16} />,
         label: { es: "Visualizador Ark", en: "Arch Visualizer", pt: "Visualizador Ark" },
         wide: true,
+        hidden: true,
       },
       {
         id: "roi",
         icon: <TrendingUp size={16} />,
         label: { es: "ROI Automatización", en: "Automation ROI", pt: "ROI de Automação" },
         wide: true,
+        hidden: true,
       },
       {
         id: "agent-dash",
         icon: <BarChart2 size={16} />,
         label: { es: "Transparency BI", en: "Agent Dashboard", pt: "Agent Dashboard" },
         wide: true,
+        hidden: true,
       },
       {
         id: "tokens",
         icon: <Bot size={16} />,
         label: { es: "Tokens GenAI", en: "GenAI Tokens", pt: "Tokens de GenAI" },
         wide: true,
+        hidden: true,
       },
     ],
   },
   {
     id: "general",
     label: { es: "Generales", en: "General", pt: "Gerais" },
+    hidden: true,
     tabs: [
       {
         id: "holidays",
@@ -140,8 +150,14 @@ const TAB_CATEGORIES: TabCategory[] = [
   },
 ];
 
-// Helper to get all tab IDs
-const ALL_TAB_IDS = TAB_CATEGORIES.flatMap((cat) =>
+// Categories/tabs actually shown in the picker right now (see each entry's `hidden`).
+const VISIBLE_CATEGORIES = TAB_CATEGORIES.filter((cat) => !cat.hidden).map((cat) => ({
+  ...cat,
+  tabs: cat.tabs.filter((tab) => !tab.hidden),
+}));
+
+// Helper to get all visible tab IDs
+const ALL_TAB_IDS = VISIBLE_CATEGORIES.flatMap((cat) =>
   cat.tabs.map((tab) => tab.id)
 );
 
@@ -162,7 +178,7 @@ export default function RecursosClient() {
     if (ALL_TAB_IDS.includes(hash)) {
       viewSource.current = 'direct';
       setActiveTab(hash);
-      const categoryForTab = TAB_CATEGORIES.find((cat) =>
+      const categoryForTab = VISIBLE_CATEGORIES.find((cat) =>
         cat.tabs.some((tab) => tab.id === hash)
       );
       if (categoryForTab) {
@@ -183,7 +199,7 @@ export default function RecursosClient() {
     }
   }, [activeTab, isMounted]);
 
-  const currentTabItem = TAB_CATEGORIES.flatMap((cat) => cat.tabs).find(
+  const currentTabItem = VISIBLE_CATEGORIES.flatMap((cat) => cat.tabs).find(
     (tab) => tab.id === activeTab
   );
   const isWide = currentTabItem?.wide || false;
@@ -192,7 +208,7 @@ export default function RecursosClient() {
     if (tabId === activeTab) return;
     viewSource.current = 'tab';
     setActiveTab(tabId);
-    const categoryForTab = TAB_CATEGORIES.find((cat) =>
+    const categoryForTab = VISIBLE_CATEGORIES.find((cat) =>
       cat.tabs.some((tab) => tab.id === tabId)
     );
     if (categoryForTab) {
@@ -216,23 +232,19 @@ export default function RecursosClient() {
       description={lang === 'es' ? 'Un espacio para poner números a una idea, comparar escenarios y entender cómo funcionan las cosas. Elegí una herramienta y empezá a explorar.' : 'A place to put numbers behind an idea, compare scenarios and understand how things work. Choose a tool and start exploring.'}
       aside={<div className="mga-page-count"><strong>{ALL_TAB_IDS.length}</strong><span>{lang === 'es' ? 'herramientas y laboratorios para usar' : 'tools and labs to use'}</span><a href="#herramientas" className="mga-text-link">{lang === 'es' ? 'Elegir una herramienta' : 'Choose a tool'}<Share2 size={15} /></a></div>}
     />
-    <div className="mga-container mga-tool-spotlights">
-      <Link href={lang === 'es' ? '/recursos/ia-router/' : '/en/recursos/ia-router/'} data-analytics="recursos_ia_router_link"><b>ia-router</b><span>{lang === 'es' ? 'Ruteá tus suscripciones de IA con métricas objetivas.' : 'Route your AI subscriptions with objective metrics.'}</span><span aria-hidden="true">↗</span></Link>
-      <Link href={lang === 'es' ? '/recursos/pypi-stats/' : '/en/recursos/pypi-stats/'} data-analytics="recursos_pypi_stats_link"><b>PyPI</b><span>{lang === 'es' ? 'Descargas y evolución de nuestros paquetes abiertos.' : 'Downloads and trends for our open-source packages.'}</span><span aria-hidden="true">↗</span></Link>
-    </div>
 
     <section className="signal-tools-workspace">
       <nav id="herramientas" className="mga-tool-picker" aria-label={lang === 'es' ? 'Elegir herramienta' : 'Choose a tool'}>
         <div className="mga-tool-picker__categories" role="group" aria-label={lang === 'es' ? 'Categorías de herramientas' : 'Tool categories'}>
-          {TAB_CATEGORIES.map(group => <button key={group.id} type="button" aria-pressed={activeCategory === group.id} onClick={() => handleTabChange(group.tabs[0].id)}>{group.label[lang]}</button>)}
+          {VISIBLE_CATEGORIES.map(group => <button key={group.id} type="button" aria-pressed={activeCategory === group.id} onClick={() => handleTabChange(group.tabs[0].id)}>{group.label[lang]}</button>)}
         </div>
         <div className="mga-tool-picker__items" role="group" aria-label={lang === 'es' ? 'Herramientas de la categoría' : 'Tools in this category'}>
-          {TAB_CATEGORIES.find(group => group.id === activeCategory)?.tabs.map(tab => <button type="button" key={tab.id} aria-pressed={activeTab === tab.id} onClick={() => handleTabChange(tab.id)}>{tab.icon}<span>{tab.label[lang]}</span></button>)}
+          {VISIBLE_CATEGORIES.find(group => group.id === activeCategory)?.tabs.map(tab => <button type="button" key={tab.id} aria-pressed={activeTab === tab.id} onClick={() => handleTabChange(tab.id)}>{tab.icon}<span>{tab.label[lang]}</span></button>)}
         </div>
       </nav>
 
       <div className="signal-tool-stage">
-        <div className="signal-tool-stage__bar"><div><span>{TAB_CATEGORIES.find((group) => group.id === activeCategory)?.label[lang]}</span><strong>{currentTabItem?.label[lang]}</strong></div><span className="signal-tool-status"><i />{lang === "es" ? "Disponible" : "Available"}</span></div>
+        <div className="signal-tool-stage__bar"><div><span>{VISIBLE_CATEGORIES.find((group) => group.id === activeCategory)?.label[lang]}</span><strong>{currentTabItem?.label[lang]}</strong></div><span className="signal-tool-status"><i />{lang === "es" ? "Disponible" : "Available"}</span></div>
         <motion.div
           key={activeTab}
           initial={{ opacity: 0 }}

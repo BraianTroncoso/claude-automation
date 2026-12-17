@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Search } from 'lucide-react';
 import StudioPageIntro from '@/components/shared/StudioPageIntro';
 import SkillCardAction from './SkillCardAction';
@@ -33,7 +34,7 @@ export default function ClaudeSkillsClient({ skills, categories }: { skills: Cla
             Una skill le enseña a Claude a hacer algo puntual mejor: escribir sin sonar “a IA”, armar una planilla,
             revisar código, chequear seguridad. Elegí una, copiá el texto o descargá el archivo, y pegáselo a Claude
             en tu próxima conversación. Si no sabés bien qué es una skill, {' '}
-            <a className="mga-text-link" href="/experto-ia/agent-skills/">primero leé esta explicación simple</a>.
+            <Link className="mga-text-link" href="/experto-ia/agent-skills/">primero leé esta explicación simple</Link>.
           </>
         }
         aside={
