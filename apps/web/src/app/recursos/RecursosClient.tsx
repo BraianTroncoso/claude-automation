@@ -3,9 +3,9 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calculator, BarChart2, TrendingUp, Bot, Activity, Calendar, HelpCircle, Share2, Home, Globe2 } from "lucide-react";
+import { BarChart2, TrendingUp, Bot, Activity, Calendar, HelpCircle, Share2, Home, Globe2, Plug } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import TaxCalculator from "@/components/recursos/TaxCalculator";
+import MCPExplainer from "@/components/recursos/MCPExplainer";
 import TokenCalculator from "@/components/recursos/TokenCalculator";
 import InvestmentDashboard from "@/components/recursos/InvestmentDashboard";
 import ExchangeRates from "@/components/recursos/ExchangeRates";
@@ -21,7 +21,7 @@ import { events } from "@/lib/gtag";
 import { DASHBOARDS } from "@/lib/indec/types";
 
 type TabId =
-  | "calculator"
+  | "mcp"
   | "mortgages"
   | "roi"
   | "arch"
@@ -54,12 +54,6 @@ const TAB_CATEGORIES: TabCategory[] = [
     id: "finance",
     label: { es: "Financieros", en: "Finance", pt: "Financeiros" },
     tabs: [
-      {
-        id: "calculator",
-        icon: <Calculator size={16} />,
-        label: { es: "Ganancias", en: "Income Tax", pt: "Imposto de Renda" },
-        wide: true,
-      },
       {
         id: "mortgages",
         icon: <Home size={16} />,
@@ -96,6 +90,12 @@ const TAB_CATEGORIES: TabCategory[] = [
     id: "tech",
     label: { es: "Tech & Automatización", en: "Tech & Automation", pt: "Tech & Automação" },
     tabs: [
+      {
+        id: "mcp",
+        icon: <Plug size={16} />,
+        label: { es: "¿Qué es un MCP?", en: "What is an MCP?", pt: "O que é um MCP?" },
+        wide: true,
+      },
       {
         id: "arch",
         icon: <Share2 size={16} />,
@@ -147,8 +147,8 @@ const ALL_TAB_IDS = TAB_CATEGORIES.flatMap((cat) =>
 
 export default function RecursosClient() {
   const { lang } = useLanguage();
-  const [activeTab, setActiveTab] = useState<TabId>("calculator");
-  const [activeCategory, setActiveCategory] = useState<CategoryId>("finance");
+  const [activeTab, setActiveTab] = useState<TabId>("mcp");
+  const [activeCategory, setActiveCategory] = useState<CategoryId>("tech");
   const [isMounted, setIsMounted] = useState(false);
   const viewSource = useRef<'initial' | 'tab' | 'direct'>('initial');
   const startedTools = useRef(new Set<TabId>());
@@ -246,7 +246,7 @@ export default function RecursosClient() {
             <div className="signal-argentina-lab__head"><div><span className="signal-eyebrow">EducacionIT / Data & Analytics</span><h2 id="argentina-data-title">{lang === 'es' ? 'Argentina, con datos.' : 'Argentina, through data.'}</h2></div><p>{lang === 'es' ? 'Tres dashboards independientes con datos del INDEC. Explorá, compará y descargá un informe de tu selección.' : 'Three independent INDEC dashboards in Spanish. Explore, compare and download a report for your selection.'}</p></div>
             <div className="signal-argentina-lab__cards">{DASHBOARDS.map(d => <Link key={d.slug} href={`/recursos/${d.slug}/`} className="signal-argentina-card" data-analytics={`recursos_indec_${d.slug.replaceAll('-', '_')}`}><span className="signal-argentina-card__meta"><b>LAB {d.number}</b>{d.tag}</span><h3>{d.title}</h3><p>{d.description}</p><span>{lang === 'es' ? 'Explorar dashboard' : 'Explore dashboard'}<i aria-hidden="true">↗</i></span></Link>)}</div>
           </section>}
-          {activeTab === "calculator" && <TaxCalculator />}
+          {activeTab === "mcp" && <MCPExplainer />}
           {activeTab === "mortgages" && <MortgageUvaCalculator />}
           {activeTab === "roi" && <ROICalculator />}
           {activeTab === "arch" && <ArchVisualizer />}
