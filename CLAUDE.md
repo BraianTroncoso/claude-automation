@@ -71,3 +71,11 @@ There is no test suite (no Jest/Vitest/Playwright config) — correctness is enf
 - Do not commit generated Next.js output (`out/`, `.next/`) or `_site/` — deployment artifacts live on `gh-pages` or in Cloudflare build output only.
 - Preserve `output/`, `tmp/`, and unrelated worktree changes.
 - Rotate any credential immediately if it lands in git history; deleting the file afterward is not sufficient.
+
+## Reglas de negocio (Hands-on 1 · Clase 5)
+
+- Tests: correr con `npm run test:unit`. Nunca usar `npm test` a secas.
+- TypeScript en modo strict: prohibido `any`. Si el tipo no se conoce, usar `unknown` y validarlo.
+- `legacy/`: no editar, mover ni borrar nada ahí. Si una tarea lo requiere, frenar y avisar.
+- `migrations/`: se pueden escribir, pero nunca aplicar sin revisión humana explícita. Pedirla antes.
+- Commits: el mensaje no puede superar las 8 líneas (título incluido).
