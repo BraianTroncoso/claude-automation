@@ -1,0 +1,84 @@
+2:"$Sreact.fragment"
+3:"/claude-automation/_next/static/chunks/2t2b3u4rair4y.js"
+4:"/claude-automation/_next/static/chunks/0yow20508hhl_.js"
+5:"/claude-automation/_next/static/chunks/1l_m7r3iagdb8.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+e:"/claude-automation/_next/static/chunks/1knszfn6--rlq.js"
+f:I[40464,["$3","$4","$5","$e"],"default"]
+10:I[78208,["$3","$4","$5","$e"],"default"]
+11:I[22016,["$3","$4","$5","$e"],""]
+12:I[2523,["$3","$4","$5","$e"],"WikiHeaderText"]
+13:I[2523,["$3","$4","$5","$e"],"WikiContent"]
+1d:"ViewportBoundary"
+1e:I[97367,["$3","$4","$5"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$3","$4","$5"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+14:T451,<h2>Qué es</h2>
+<p>MCP es un protocolo abierto que define cómo una aplicación de IA (el <em>cliente</em>) se conecta con <em>servidores</em> que exponen herramientas, recursos y prompts. Se lo suele comparar con un "USB-C para la IA": una sola forma de enchufar el modelo a muchos sistemas.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Darle a un asistente acceso a tu base de datos, tu repositorio o tu calendario sin escribir una integración distinta para cada modelo.</li>
+<li>Reutilizar el mismo servidor desde distintos clientes compatibles (asistentes de código, apps de escritorio, agentes propios).</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un servidor MCP de GitHub expone herramientas como "listar issues" o "crear pull request". El asistente las descubre al conectarse y las llama cuando la tarea lo necesita.</p>
+<h2>Limitaciones</h2>
+<ul>
+<li>Cada servidor que conectás amplía lo que el modelo puede hacer: hay que revisar permisos y origen antes de instalarlo.</li>
+<li>Expone herramientas, pero no decide cuándo conviene usarlas; eso sigue dependiendo del modelo y del diseño del agente.</li>
+</ul>
+15:T423,<h2>What it is</h2>
+<p>MCP is an open protocol that defines how an AI application (the <em>client</em>) connects to <em>servers</em> that expose tools, resources, and prompts. It's often compared to a "USB-C for AI": a single way to plug the model into many systems.</p>
+<h2>What it's for</h2>
+<ul>
+<li>Giving an assistant access to your database, your repository, or your calendar without writing a separate integration for each model.</li>
+<li>Reusing the same server from different compatible clients (coding assistants, desktop apps, custom agents).</li>
+</ul>
+<h2>Example</h2>
+<p>A GitHub MCP server exposes tools like "list issues" or "create pull request." The assistant discovers them when it connects and calls them whenever the task requires it.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Every server you connect expands what the model can do: you need to review permissions and origin before installing one.</li>
+<li>It exposes tools, but doesn't decide when it's appropriate to use them; that still depends on the model and the agent's design.</li>
+</ul>
+16:T454,<h2>O que é</h2>
+<p>O MCP é um protocolo aberto que define como uma aplicação de IA (o <em>cliente</em>) se conecta a <em>servidores</em> que expõem ferramentas, recursos e prompts. Costuma ser comparado a um "USB-C para a IA": uma única forma de conectar o modelo a muitos sistemas.</p>
+<h2>Para que serve</h2>
+<ul>
+<li>Dar a um assistente acesso ao seu banco de dados, ao seu repositório ou à sua agenda sem escrever uma integração diferente para cada modelo.</li>
+<li>Reutilizar o mesmo servidor a partir de diferentes clientes compatíveis (assistentes de código, apps de desktop, agentes próprios).</li>
+</ul>
+<h2>Exemplo</h2>
+<p>Um servidor MCP do GitHub expõe ferramentas como "listar issues" ou "criar pull request". O assistente as descobre ao se conectar e as chama quando a tarefa exige.</p>
+<h2>Limitações</h2>
+<ul>
+<li>Cada servidor que você conecta amplia o que o modelo pode fazer: é preciso revisar permissões e origem antes de instalá-lo.</li>
+<li>Expõe ferramentas, mas não decide quando convém usá-las; isso ainda depende do modelo e do design do agente.</li>
+</ul>
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"id":"main-content","className":"min-h-screen signal-article-page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"DefinedTerm\",\"name\":\"Model Context Protocol (MCP)\",\"description\":\"Estándar abierto para conectar modelos de IA con herramientas, archivos y datos externos de forma uniforme.\",\"url\":\"https://braiantroncoso.github.io/claude-automation/experto-ia/mcp/\",\"inDefinedTermSet\":{\"@type\":\"DefinedTermSet\",\"name\":\"Experto en IA — EducacionIT\",\"url\":\"https://braiantroncoso.github.io/claude-automation/experto-ia/\"}}"}}],["$","$Lf",null,{"site_section":"experto-ia"}],["$","$L10",null,{}],["$","article",null,{"className":"mga-article-shell mga-container","children":[["$","$L11",null,{"className":"signal-context-back","href":"/experto-ia/","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":16,"height":16,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-arrow-left","aria-hidden":"true","children":[["$","path","1l729n",{"d":"m12 19-7-7 7-7"}],["$","path","x3x0zl",{"d":"M19 12H5"}],"$undefined"]}],["$","span",null,{"children":"Volver a Experto en IA"}]]}],["$","header",null,{"className":"mga-article-header mb-10 mt-8","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3 mb-4","children":[["$","span",null,{"className":"text-xs px-2 py-0.5 bg-sky-500/20 text-sky-300 border border-sky-500/30 rounded-full font-medium","children":"Protocolos"}],["$","span",null,{"className":"text-xs px-2 py-0.5 border border-white/15 rounded-full text-gray-300","children":"En adopción"}]]}],["$","$L12",null,{"title":{"es":"Model Context Protocol (MCP)","en":"Model Context Protocol (MCP)","pt":"Model Context Protocol (MCP)"},"summary":{"es":"Estándar abierto para conectar modelos de IA con herramientas, archivos y datos externos de forma uniforme.","en":"Open standard for connecting AI models to tools, files, and external data in a uniform way.","pt":"Padrão aberto para conectar modelos de IA a ferramentas, arquivos e dados externos de forma uniforme."}}],["$","p",null,{"className":"flex items-center gap-1.5 text-sm text-gray-500 pb-6 border-b border-white/10","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":14,"height":14,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-calendar","aria-hidden":"true","children":[["$","path","1cmpym",{"d":"M8 2v4"}],["$","path","4m81vk",{"d":"M16 2v4"}],["$","rect","1hopcy",{"width":"18","height":"18","x":"3","y":"4","rx":"2"}],["$","path","8toen8",{"d":"M3 10h18"}],"$undefined"]}],"Última revisión: ","10 de diciembre de 2026"]}]]}],["$","div",null,{"className":"mga-article-layout","children":[["$","aside",null,{"className":"mga-article-rail","aria-label":"Sobre esta entrada","children":[["$","strong",null,{"children":"Experto en IA"}],["$","span",null,{"children":"Protocolos"}],["$","span",null,{"children":"En adopción"}],["$","$L11",null,{"href":"/experto-ia/","children":"Ver todas las tecnologías ↗"}]]}],["$","div",null,{"children":[["$","$L13",null,{"contentHtml":{"es":"$14","en":"$15","pt":"$16"}}],"$L17","$L18"]}]]}]]}],"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$a"}}]]
+b:[["children",{"s":{"n":"slug","t":"d","k":"mcp","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@c","v":"$9","s":"$a"},"c":"$Qd"}]]
+1:[["children",{"s":"experto-ia","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#11161d","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#e9ece7","media":"(prefers-color-scheme: light)"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Model Context Protocol (MCP) | Experto en IA | EducacionIT Automatización con Claude"}],["$","meta","1",{"name":"description","content":"Estándar abierto para conectar modelos de IA con herramientas, archivos y datos externos de forma uniforme."}],["$","meta","2",{"name":"application-name","content":"Automatización con Claude"}],["$","link","3",{"rel":"author","href":"https://braiantroncoso.github.io/claude-automation"}],["$","meta","4",{"name":"author","content":"Braian Troncoso"}],["$","link","5",{"rel":"manifest","href":"/claude-automation/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"claude code,automatización con claude,automatización con ia,curso claude,educacionit,agentes de ia,mcp,buenos aires"}],["$","meta","7",{"name":"creator","content":"Braian Troncoso"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow"}],["$","link","10",{"rel":"canonical","href":"https://braiantroncoso.github.io/claude-automation/experto-ia/mcp/"}],["$","meta","11",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","12",{"name":"apple-mobile-web-app-title","content":"Automatización con Claude"}],["$","meta","13",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","meta","14",{"property":"og:title","content":"Model Context Protocol (MCP) | Experto en IA"}],["$","meta","15",{"property":"og:description","content":"Estándar abierto para conectar modelos de IA con herramientas, archivos y datos externos de forma uniforme."}],["$","meta","16",{"property":"og:url","content":"https://braiantroncoso.github.io/claude-automation/experto-ia/mcp/"}],["$","meta","17",{"property":"og:locale","content":"es_AR"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Model Context Protocol (MCP) | Experto en IA"}],["$","meta","20",{"name":"twitter:description","content":"Estándar abierto para conectar modelos de IA con herramientas, archivos y datos externos de forma uniforme."}],["$","meta","21",{"name":"twitter:image","content":"https://braiantroncoso.github.io/claude-automation/og.png"}],["$","link","22",{"rel":"apple-touch-icon","href":"/images/favicon-192.png"}],["$","$L22","23",{}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$a"}},"u":"$@24","b":"3NEMg61giM30riShytePY"}
+25:I[2523,["$3","$4","$5","$e"],"RelatedLabel"]
+27:I[21686,["$3","$4","$5","$e"],"default"]
+28:I[97367,["$3","$4","$5"],"OutletBoundary"]
+17:["$","section",null,{"className":"mt-12 pt-8 border-t border-white/10","aria-labelledby":"fuentes","children":[["$","h2",null,{"id":"fuentes","className":"text-xl font-bold text-gray-100 mb-4","children":"Fuentes"}],["$","ul",null,{"className":"space-y-2","children":[["$","li","https://modelcontextprotocol.io",{"children":["$","a",null,{"className":"inline-flex items-center gap-1 text-sky-400 hover:underline","href":"https://modelcontextprotocol.io","target":"_blank","rel":"noopener noreferrer","children":["Sitio oficial de MCP",["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":14,"height":14,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-arrow-up-right","aria-hidden":"true","children":[["$","path","1tivn9",{"d":"M7 7h10v10"}],["$","path","1vkiza",{"d":"M7 17 17 7"}],"$undefined"]}]]}]}],["$","li","https://github.com/modelcontextprotocol",{"children":["$","a",null,{"className":"inline-flex items-center gap-1 text-sky-400 hover:underline","href":"https://github.com/modelcontextprotocol","target":"_blank","rel":"noopener noreferrer","children":["Especificación y SDKs en GitHub",["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":14,"height":14,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-arrow-up-right","aria-hidden":"true","children":[["$","path","1tivn9",{"d":"M7 7h10v10"}],["$","path","1vkiza",{"d":"M7 17 17 7"}],"$undefined"]}]]}]}]]}]]}]
+26:[["agent-skills",{"es":"Agent Skills","en":"Agent Skills","pt":"Agent Skills"}],["a2a",{"es":"Agent2Agent (A2A)","en":"Agent2Agent (A2A)","pt":"Agent2Agent (A2A)"}],["agentes-ia",{"es":"Agentes de IA","en":"AI Agents","pt":"Agentes de IA"}],["claude-code",{"es":"Claude Code","en":"Claude Code","pt":"Claude Code"}],["claude-desktop",{"es":"Claude Desktop","en":"Claude Desktop","pt":"Claude Desktop"}],["claude-duet",{"es":"Claude Duet","en":"Claude Duet","pt":"Claude Duet"}],["claude-en-chrome",{"es":"Claude en Chrome","en":"Claude for Chrome","pt":"Claude for Chrome"}],["claude-meetings",{"es":"Claude en videollamadas (Claude Meetings)","en":"Claude in video calls (Claude Meetings)","pt":"Claude em videochamadas (Claude Meetings)"}],["computer-use",{"es":"Computer use y agentes de navegador","en":"Computer use and browser agents","pt":"Computer use e agentes de navegador"}],["embeddings",{"es":"Embeddings y bases vectoriales","en":"Embeddings and vector databases","pt":"Embeddings e bancos vetoriais"}],["mcp",{"es":"Model Context Protocol (MCP)","en":"Model Context Protocol (MCP)","pt":"Model Context Protocol (MCP)"}],["modelos-de-razonamiento",{"es":"Modelos de razonamiento","en":"Reasoning models","pt":"Modelos de raciocínio"}],["modelos-open-weight",{"es":"Modelos open-weight","en":"Open-weight models","pt":"Modelos open-weight"}],["prompt-injection",{"es":"Prompt injection","en":"Prompt injection","pt":"Prompt injection"}],["rag",{"es":"RAG (Retrieval-Augmented Generation)","en":"RAG (Retrieval-Augmented Generation)","pt":"RAG (Retrieval-Augmented Generation)"}],["subagentes",{"es":"Subagentes","en":"Subagents","pt":"Subagentes"}],["ventana-de-contexto",{"es":"Ventana de contexto y prompt caching","en":"Context window and prompt caching","pt":"Janela de contexto e prompt caching"}]]
+18:["$","section",null,{"className":"mt-10","aria-labelledby":"relacionados","children":[["$","h2",null,{"id":"relacionados","className":"text-xl font-bold text-gray-100 mb-4","children":"Relacionados"}],["$","div",null,{"className":"flex flex-wrap gap-2","children":[["$","$L11","a2a",{"href":"/experto-ia/a2a/","className":"text-sm px-3 py-1.5 border border-white/15 rounded-full text-gray-300 hover:text-sky-300 hover:border-sky-500/40","children":["$","$L25",null,{"titles":"$Q26","slug":"a2a"}]}],["$","$L11","agent-skills",{"href":"/experto-ia/agent-skills/","className":"text-sm px-3 py-1.5 border border-white/15 rounded-full text-gray-300 hover:text-sky-300 hover:border-sky-500/40","children":["$","$L25",null,{"titles":"$18:props:children:1:props:children:0:props:children:props:titles","slug":"agent-skills"}]}],["$","$L11","agentes-ia",{"href":"/experto-ia/agentes-ia/","className":"text-sm px-3 py-1.5 border border-white/15 rounded-full text-gray-300 hover:text-sky-300 hover:border-sky-500/40","children":["$","$L25",null,{"titles":"$18:props:children:1:props:children:0:props:children:props:titles","slug":"agentes-ia"}]}]]}]]}]
+19:["$","$L27",null,{}]
+1a:["$","script","script-0",{"src":"/claude-automation/_next/static/chunks/1knszfn6--rlq.js","async":true}]
+1b:["$","$L28",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+24:true
+a:300
+29:null
+a:C
+c:"$undefined"
+8:"$undefined"
+23:"$undefined"
+1c:"$undefined"
