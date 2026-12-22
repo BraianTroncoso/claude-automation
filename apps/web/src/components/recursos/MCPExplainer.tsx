@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
+  Github,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -32,6 +33,17 @@ Seguí estos pasos conmigo:
 5. Al final, resumime qué aprendí: qué es el Host, qué es el Server, y qué hace mi Tool/Resource.
 
 Explicame todo en criollo, como si no supiera nada de protocolos. Priorizá que entienda el para qué, no el cómo técnico de MCP por dentro.`;
+
+const GITHUB_MCP_PROMPT = `Quiero conectar el MCP oficial de GitHub a mi Claude, para practicar cómo se instala un MCP externo real (uno que no armé yo).
+
+Ayudame así:
+1. Preguntame primero si estoy en la app de Claude (ex Cowork) o en Claude Code en una terminal, porque el paso cambia según dónde esté.
+2. Si estoy en la app de Claude: guiame a Configuración → Conectores → agregar el conector de GitHub, y a autorizarlo con mi cuenta.
+3. Si estoy en Claude Code: dame el comando exacto para agregar el servidor MCP oficial de GitHub, y cómo autenticarme.
+4. Antes de dejarme usarlo, hacé que yo mismo conteste las 3 preguntas de todo conector: qué puede hacer, quién lo hizo, y qué permisos pide.
+5. Una vez conectado, dame un ejemplo simple para probarlo (por ejemplo, listar mis propios repositorios) y confirmame que funcionó.
+
+Explicame todo en criollo, sin asumir que programo.`;
 
 type Scenario = 'success' | 'notfound' | 'fail';
 type Phase = 'idle' | 'out' | 'result';
@@ -73,6 +85,7 @@ export default function MCPExplainer() {
   const { lang } = useLanguage();
   const es = lang === 'es';
   const [copied, setCopied] = useState(false);
+  const [copiedGithub, setCopiedGithub] = useState(false);
   const [scenario, setScenario] = useState<Scenario>('success');
   const [phase, setPhase] = useState<Phase>('idle');
   const [exampleIndex, setExampleIndex] = useState(0);
@@ -92,6 +105,16 @@ export default function MCPExplainer() {
       await navigator.clipboard.writeText(BUILD_PROMPT);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* el navegador puede bloquear el portapapeles: el texto sigue visible para seleccionar a mano */
+    }
+  }
+
+  async function copyGithubPrompt() {
+    try {
+      await navigator.clipboard.writeText(GITHUB_MCP_PROMPT);
+      setCopiedGithub(true);
+      window.setTimeout(() => setCopiedGithub(false), 1800);
     } catch {
       /* el navegador puede bloquear el portapapeles: el texto sigue visible para seleccionar a mano */
     }
@@ -314,6 +337,25 @@ export default function MCPExplainer() {
             : 'Every active connector in Claude (Google Drive, Gmail, etc.) is already a connected MCP plug. You installed nothing technical: someone already built it, and Claude knows how to talk to it.'}
         </p>
         <span className="signal-mcp__example-hint">{es ? 'Buscalo en Configuración → Conectores' : 'Find it in Settings → Connectors'}</span>
+      </div>
+
+      <div className="signal-mcp__build">
+        <div>
+          <span className="signal-eyebrow">
+            <Github size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: '-2px' }} />
+            {es ? 'Ejercicio: instalá un MCP externo de verdad' : 'Exercise: install a real external MCP'}
+          </span>
+          <h3>{es ? 'Conectá el MCP oficial de GitHub' : "Connect GitHub's official MCP"}</h3>
+          <p>
+            {es
+              ? 'No es uno que armaste vos: es un MCP real, hecho por un tercero. Copiá este prompt y practicá las 3 preguntas antes de usarlo.'
+              : "It's not one you built: it's a real MCP, made by a third party. Copy this prompt and practice the 3 questions before using it."}
+          </p>
+        </div>
+        <button type="button" className="signal-mcp__copy" onClick={copyGithubPrompt} data-analytics="mcp_copy_github_prompt">
+          {copiedGithub ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+          <span>{copiedGithub ? (es ? 'Copiado' : 'Copied') : (es ? 'Copiar prompt' : 'Copy prompt')}</span>
+        </button>
       </div>
     </div>
   );
