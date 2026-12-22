@@ -81,6 +81,43 @@ const STORY_STEPS_EN = [
   { icon: Sparkles, text: "Tomorrow Claude already knows it, you don't repeat it." },
 ];
 
+// Ejemplos ilustrativos del agente del curso: no hace falta saber en qué clase se vio el tema.
+const AGENT_QA_ES = [
+  {
+    tag: 'Clase 7',
+    q: '¿Cuáles son las 3 preguntas antes de confiar en un MCP?',
+    a: 'Qué hace, quién lo hizo, y qué permisos pide: las mismas que harías antes de instalar una app nueva en el celular.',
+  },
+  {
+    tag: 'Clase 8',
+    q: '¿Cuál es la diferencia entre workflow y agente?',
+    a: 'Si el espacio de pasos se puede predecir de antemano, es un workflow. Si el modelo decide su propio camino, es un agente.',
+  },
+  {
+    tag: 'Roadmap',
+    q: 'Estoy en la Clase 7, ¿qué ya vi?',
+    a: 'Todo el Módulo 4 (MCP): qué es, cómo evaluarlo sin leer código, y ahora cómo usarlo como usuario avanzado.',
+  },
+];
+
+const AGENT_QA_EN = [
+  {
+    tag: 'Class 7',
+    q: 'What are the 3 questions before trusting an MCP?',
+    a: "What it does, who made it, and what permissions it asks for: the same ones you'd ask before installing a new app on your phone.",
+  },
+  {
+    tag: 'Class 8',
+    q: "What's the difference between a workflow and an agent?",
+    a: 'If the steps can be predicted ahead of time, it\'s a workflow. If the model decides its own path, it\'s an agent.',
+  },
+  {
+    tag: 'Roadmap',
+    q: "I'm on Class 7, what have I already seen?",
+    a: 'All of Module 4 (MCP): what it is, how to evaluate it without reading code, and now how to use it as a power user.',
+  },
+];
+
 export default function MCPExplainer() {
   const { lang } = useLanguage();
   const es = lang === 'es';
@@ -90,13 +127,18 @@ export default function MCPExplainer() {
   const [phase, setPhase] = useState<Phase>('idle');
   const [exampleIndex, setExampleIndex] = useState(0);
   const [storyStep, setStoryStep] = useState(0);
+  const [agentIndex, setAgentIndex] = useState(0);
+  const [agentPhase, setAgentPhase] = useState<'idle' | 'thinking' | 'answered'>('idle');
   const pulseTimers = useRef<number[]>([]);
   const storyTimers = useRef<number[]>([]);
+  const agentTimers = useRef<number[]>([]);
 
   const examples = es ? REQUEST_EXAMPLES_ES : REQUEST_EXAMPLES_EN;
   const notfound = es ? NOTFOUND_ES : NOTFOUND_EN;
   const fail = es ? FAIL_ES : FAIL_EN;
   const current = examples[exampleIndex];
+  const agentQa = es ? AGENT_QA_ES : AGENT_QA_EN;
+  const agentCurrent = agentQa[agentIndex];
 
   const requestText = scenario === 'success' ? current.request : scenario === 'notfound' ? notfound.request : fail.request;
 
@@ -161,6 +203,19 @@ export default function MCPExplainer() {
     runStoryDemo();
     return () => storyTimers.current.forEach(window.clearTimeout);
   }, []);
+
+  function askAgent(index: number) {
+    if (agentPhase !== 'idle') return;
+    agentTimers.current.forEach(window.clearTimeout);
+    setAgentIndex(index);
+    setAgentPhase('thinking');
+    agentTimers.current = [
+      window.setTimeout(() => setAgentPhase('answered'), 700),
+      window.setTimeout(() => setAgentPhase('idle'), 3200),
+    ];
+  }
+
+  useEffect(() => () => agentTimers.current.forEach(window.clearTimeout), []);
 
   const storySteps = es ? STORY_STEPS_ES : STORY_STEPS_EN;
 
@@ -360,12 +415,58 @@ export default function MCPExplainer() {
 
       <div className="signal-mcp__example signal-mcp__example--secondary">
         <span className="signal-mcp__example-tag">{es ? 'Solo para alumnos del curso' : 'Only for students in the course'}</span>
-        <h3>{es ? 'MCP de apoyo del curso (con acceso)' : 'The course support MCP (invite-only)'}</h3>
+        <h3>{es ? 'El agente de Automatización con Claude' : 'The Automatización con Claude agent'}</h3>
         <p>
           {es
-            ? 'Además existe un MCP privado con las slides del curso, para repasar sin perder el hilo. Es material de EducacionIT, así que no es público: pedile acceso a tu docente y te invita como colaborador del repo. Una vez invitado, instalarlo es el mismo paso a paso que ya viste arriba (clonar, entorno virtual, claude mcp add).'
-            : "There's also a private MCP with the course slides, to review without losing the thread. It's EducacionIT material, so it's not public: ask your instructor for access and they'll invite you as a repo collaborator. Once invited, installing it is the same steps you already saw above (clone, virtual env, claude mcp add)."}
+            ? 'Además existe un MCP privado que convierte a Claude en el agente de este curso: le podés preguntar cualquier tema de Automatización con Claude y te contesta según lo que se vio en cada clase, sin que tengas que saber el número. Es material de EducacionIT, así que no es público: pedile acceso a tu docente y te invita como colaborador del repo. Una vez invitado, instalarlo es el mismo paso a paso que ya viste arriba (clonar, entorno virtual, claude mcp add).'
+            : "There's also a private MCP that turns Claude into this course's agent: ask it anything about Automatización con Claude and it answers based on what each class actually covered, no need to know the class number. It's EducacionIT material, so it's not public: ask your instructor for access and they'll invite you as a repo collaborator. Once invited, installing it is the same steps you already saw above (clone, virtual env, claude mcp add)."}
         </p>
+
+        <div className="signal-mcp__prompt-bar">
+          <div className="signal-mcp__prompt-text">
+            <span className="signal-eyebrow">{es ? 'Probá cómo te contestaría' : 'Try how it would answer you'}</span>
+            <strong>&ldquo;{agentCurrent.q}&rdquo;</strong>
+            <AnimatePresence mode="wait">
+              {agentPhase === 'thinking' && (
+                <motion.span
+                  key="thinking"
+                  className="signal-mcp__prompt-response"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  {es ? 'Buscando en las clases…' : 'Searching through the classes…'}
+                </motion.span>
+              )}
+              {agentPhase === 'answered' && (
+                <motion.span
+                  key={`answer-${agentIndex}`}
+                  className="signal-mcp__prompt-response signal-mcp__prompt-response--success"
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
+                  {agentCurrent.a} — {agentCurrent.tag}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </div>
+          <div className="signal-mcp__scenario-buttons">
+            {agentQa.map((item, index) => (
+              <button
+                key={item.q}
+                type="button"
+                className="signal-mcp__try"
+                onClick={() => askAgent(index)}
+                disabled={agentPhase !== 'idle'}
+                data-analytics="mcp_agent_demo_ask"
+              >
+                {item.tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <span className="signal-mcp__example-hint">{es ? 'Pedí acceso por el canal del curso (Discord)' : "Ask for access through the course's channel (Discord)"}</span>
       </div>
     </div>
