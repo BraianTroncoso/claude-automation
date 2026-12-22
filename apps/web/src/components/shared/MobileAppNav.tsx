@@ -1,6 +1,6 @@
 'use client';
 
-import { Blocks, Bot, Newspaper, ShoppingBag, Wrench } from 'lucide-react';
+import { Blocks, Newspaper, ShoppingBag, Wrench } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from './TransitionLink';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -12,7 +12,6 @@ const ITEMS = [
   { href: '/servicios/', icon: ShoppingBag, es: 'Servicios', en: 'Services', pt: 'Serviços', match: (path: string) => path.startsWith('/servicios') },
   { href: '/blog/', icon: Newspaper, es: 'Blog', en: 'Blog', pt: 'Blog', match: (path: string) => path.startsWith('/blog') },
   { href: '/recursos/', icon: Wrench, es: 'Herramientas', en: 'Tools', pt: 'Ferramentas', match: (path: string) => path.startsWith('/recursos') },
-  { href: '/agenthub/', icon: Bot, es: 'AgentHub', en: 'AgentHub', pt: 'AgentHub', match: (path: string) => path.startsWith('/agenthub') },
 ] as const;
 
 export default function MobileAppNav() {

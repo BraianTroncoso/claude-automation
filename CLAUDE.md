@@ -52,6 +52,7 @@ There is no test suite (no Jest/Vitest/Playwright config) — correctness is enf
 
 - **`AGENTS.md` files are edit-protected.** A `PreToolUse` hook (`.claude/hooks/proteger-agents.sh`) denies any `Edit`/`Write` to a path containing `AGENTS.md`, at any level of the repo, unless EducacionIT explicitly approves it first. Don't retry the same edit — ask for approval instead.
 - **`review-pr` skill**: run before merging any change in `apps/web`, `apps/neil`, or `apps/el-portugues`. It diffs against a base branch and checks it against `.claude/skills/review-pr/resources/checklist-riesgos.md` (no secrets hardcoded, no unreviewed edits to `infra/sqlite/schema.sql`/`seed.sql`, local `npm run check` passes, etc.).
+- **`commit-convention` skill**: applies before any commit in this repo, by any agent or person. Format: a short imperative subject line, then a body with exactly `Por que:` / `Para que:` / `Donde:` (max 8 lines total, up to 10 if `Donde:` genuinely needs it) — see `.claude/skills/commit-convention/SKILL.md`. This keeps the history self-explanatory instead of relying on an agent assuming intent from a one-line subject.
 - **`content-reviewer` agent**: read-only pass over visible text (typos, tone drift, unverifiable claims like prices/hours/contact info) — use after any content change, before committing.
 
 ## Documentation map
