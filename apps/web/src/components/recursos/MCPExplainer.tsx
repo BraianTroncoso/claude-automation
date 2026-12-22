@@ -357,6 +357,17 @@ export default function MCPExplainer() {
           <span>{copiedGithub ? (es ? 'Copiado' : 'Copied') : (es ? 'Copiar prompt' : 'Copy prompt')}</span>
         </button>
       </div>
+
+      <div className="signal-mcp__example signal-mcp__example--secondary">
+        <span className="signal-mcp__example-tag">{es ? 'Solo para alumnos del curso' : 'Only for students in the course'}</span>
+        <h3>{es ? 'MCP de apoyo del curso (con acceso)' : 'The course support MCP (invite-only)'}</h3>
+        <p>
+          {es
+            ? 'Además existe un MCP privado con las slides del curso, para repasar sin perder el hilo. Es material de EducacionIT, así que no es público: pedile acceso a tu docente y te invita como colaborador del repo. Una vez invitado, instalarlo es el mismo paso a paso que ya viste arriba (clonar, entorno virtual, claude mcp add).'
+            : "There's also a private MCP with the course slides, to review without losing the thread. It's EducacionIT material, so it's not public: ask your instructor for access and they'll invite you as a repo collaborator. Once invited, installing it is the same steps you already saw above (clone, virtual env, claude mcp add)."}
+        </p>
+        <span className="signal-mcp__example-hint">{es ? 'Pedí acceso por el canal del curso (Discord)' : "Ask for access through the course's channel (Discord)"}</span>
+      </div>
     </div>
   );
 }
