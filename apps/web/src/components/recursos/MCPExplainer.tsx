@@ -42,6 +42,7 @@ Ayudame así:
 3. Si estoy en Claude Code: dame el comando exacto para agregar el servidor MCP oficial de GitHub, y cómo autenticarme.
 4. Antes de dejarme usarlo, hacé que yo mismo conteste las 3 preguntas de todo conector: qué puede hacer, quién lo hizo, y qué permisos pide.
 5. Una vez conectado, dame un ejemplo simple para probarlo (por ejemplo, listar mis propios repositorios) y confirmame que funcionó.
+6. Después de probarlo, revisá vos mismo la seguridad real de la conexión: qué permisos quedaron habilitados en la práctica (no solo lo que decía antes de conectar), si hay alguno que no voy a usar y convendría sacar, y decime explícitamente si algo te preocupa antes de que siga usándolo.
 
 Explicame todo en criollo, sin asumir que programo.`;
 
@@ -403,8 +404,8 @@ export default function MCPExplainer() {
           <h3>{es ? 'Conectá el MCP oficial de GitHub' : "Connect GitHub's official MCP"}</h3>
           <p>
             {es
-              ? 'No es uno que armaste vos: es un MCP real, hecho por un tercero. Copiá este prompt y practicá las 3 preguntas antes de usarlo.'
-              : "It's not one you built: it's a real MCP, made by a third party. Copy this prompt and practice the 3 questions before using it."}
+              ? 'No es uno que armaste vos: es un MCP real, hecho por un tercero. Copiá este prompt: te guía a conectarlo, practicar las 3 preguntas, y después te hace revisar la seguridad real de los permisos que quedaron habilitados.'
+              : "It's not one you built: it's a real MCP, made by a third party. Copy this prompt: it walks you through connecting it, practicing the 3 questions, and then reviewing the real security of the permissions it ended up with."}
           </p>
         </div>
         <button type="button" className="signal-mcp__copy" onClick={copyGithubPrompt} data-analytics="mcp_copy_github_prompt">
