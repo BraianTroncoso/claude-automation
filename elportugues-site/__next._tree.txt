@@ -1,0 +1,3 @@
+:HL["/claude-automation/elportugues-site/_next/static/chunks/0u2xuc3veefn9.css","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"8ze_EFBvMI43sEnrUTVwd","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

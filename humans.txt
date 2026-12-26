@@ -1,0 +1,73 @@
+/* TEAM */
+EducacionIT Automatización con Claude
+Instructor: Braian Troncoso
+Team profile: https://braiantroncoso.github.io/curso-claude-code-educacionit/portfolio/
+Contact: troncosobraianaxel [at] gmail.com
+LinkedIn: https://www.linkedin.com/company/educacionit
+Location: Buenos Aires, Argentina
+
+/* SITE */
+Primary site: https://braiantroncoso.github.io/curso-claude-code-educacionit/
+Repository: https://github.com/BraianTroncoso/curso-claude-code-educacionit
+Contact email: troncosobraianaxel@gmail.com
+
+/* WHAT IS THIS */
+Teaching monorepo for EducacionIT's "Automatización con Claude" course:
+- Course site: Automatización con Claude ("Experto en IA" wiki, community, portfolio)
+- Neil Climatizadores client site (example)
+- El Portugués S.A. client site (example)
+
+/* TECHNOLOGIES — FRONTEND */
+Framework: Next.js 16 (App Router, Static Export)
+Language: TypeScript
+Styles: Tailwind CSS + @tailwindcss/typography
+Animations: Framer Motion
+Icons: Lucide React
+Markdown: remark + remark-html + remark-gfm
+Analytics: Google Analytics 4 (G-DG0SLT5RY3)
+
+/* TECHNOLOGIES — INFRASTRUCTURE */
+Hosting: GitHub Pages (via GitHub Actions, gh-pages branch); Cloudflare Pages build also available
+CI/CD: GitHub Actions (parallel per-app builds → assemble → deploy)
+
+/* TECHNOLOGIES — BACKEND & DATA */
+Database: SQLite, compiled at build time (better-sqlite3)
+Content: Markdown files (wiki) + SQLite (structured content)
+Source of truth: infra/sqlite/schema.sql + seed.sql (plain text, no server)
+
+/* CLIENT SITES */
+Neil Climatizadores: https://braiantroncoso.github.io/curso-claude-code-educacionit/neil-site/
+El Portugués S.A.: https://braiantroncoso.github.io/curso-claude-code-educacionit/elportugues-site/
+
+/* SITE STRUCTURE */
+/                   → Automatización con Claude (home)
+/portfolio/         → Instructor profile
+/experto-ia/        → "Experto en IA" wiki (incl. Mundo Claude)
+/comunidad/         → Collaborators & student projects
+/agenthub/          → AI agent demo
+/recursos/          → Argentine financial tools
+/neil-site/         → Neil Climatizadores (client example)
+/elportugues-site/  → El Portugués S.A. (client example)
+
+/* THANKS */
+Fonts: Geist, IBM Plex Mono (Google Fonts)
+Icons: Lucide (https://lucide.dev/)
+Hosting: GitHub Pages (free)
+
+/* STATS */
+Sites in monorepo: 3
+Supported languages (main site): Spanish, English
+
+/* CONTACT */
+Questions about the course or contributing to this repo:
+Email: troncosobraianaxel@gmail.com
+
+
+                              .-.
+                             (o o)
+                      +---oOO-(_)-OOo---+
+                      |                 |
+                      |  Thanks for     |
+                      |  visiting!      |
+                      |   🚀            |
+                      +---oOO-------OOo-+

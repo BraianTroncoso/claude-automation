@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/claude-automation/_next/static/chunks/2t2b3u4rair4y.js"
+4:"/claude-automation/_next/static/chunks/0yow20508hhl_.js"
+5:"/claude-automation/_next/static/chunks/1l_m7r3iagdb8.js"
+6:"LanguageProvider"
+7:I[89190,["$3","$4","$5"],"$6"]
+8:I[39756,["$3","$4","$5"],"default"]
+9:I[37457,["$3","$4","$5"],"default"]
+10:"/claude-automation/_next/static/chunks/3hu9wfbd4ydp9.js"
+11:"/claude-automation/_next/static/chunks/3q0w_pv-ytkdq.js"
+12:I[78208,["$3","$4","$5","$10","$11"],"default"]
+13:I[22207,["$3","$4","$5","$10","$11"],"default"]
+14:I[21686,["$3","$4","$5","$10","$11"],"default"]
+15:I[97367,["$3","$4","$5"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4","$5"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4","$5"],"$1b"]
+1d:I[27201,["$3","$4","$5"],"IconMark"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"id":"main-content","className":"signal-services-page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"EducacionIT AgentHub\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web\",\"description\":\"Plataforma Agent-as-a-Service para criar, conectar a dados e incorporar agentes de IA em um site.\",\"url\":\"https://braiantroncoso.github.io/claude-automation/pt/agenthub/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"EducacionIT\",\"url\":\"https://braiantroncoso.github.io/claude-automation\"}}"}}],["$","$L12",null,{}],["$","$L13",null,{}],["$","$L14",null,{}]]}],[["$","script","script-0",{"src":"/claude-automation/_next/static/chunks/3hu9wfbd4ydp9.js","async":true}],["$","script","script-1",{"src":"/claude-automation/_next/static/chunks/3q0w_pv-ytkdq.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$b"}}]]
+c:[["children",{"s":"agenthub","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+1:[["children",{"s":"pt","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"initialLang":"pt","authoritative":true,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#11161d","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#e9ece7","media":"(prefers-color-scheme: light)"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"EducacionIT AgentHub | Agentes de IA conectados aos seus dados | EducacionIT Automatización con Claude"}],["$","meta","1",{"name":"description","content":"Uma plataforma para criar, conectar e incorporar agentes de IA com custos de inferência controlados. Teste ao vivo o assistente da EducacionIT reconstruído na plataforma."}],["$","meta","2",{"name":"application-name","content":"Automatización con Claude"}],["$","link","3",{"rel":"author","href":"https://braiantroncoso.github.io/claude-automation"}],["$","meta","4",{"name":"author","content":"Braian Troncoso"}],["$","link","5",{"rel":"manifest","href":"/claude-automation/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"claude code,automatización con claude,automatización con ia,curso claude,educacionit,agentes de ia,mcp,buenos aires"}],["$","meta","7",{"name":"creator","content":"Braian Troncoso"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow"}],["$","link","10",{"rel":"canonical","href":"https://braiantroncoso.github.io/claude-automation/pt/agenthub/"}],["$","link","11",{"rel":"alternate","hrefLang":"es-AR","href":"https://braiantroncoso.github.io/claude-automation/agenthub/"}],["$","link","12",{"rel":"alternate","hrefLang":"en","href":"https://braiantroncoso.github.io/claude-automation/en/agenthub/"}],["$","link","13",{"rel":"alternate","hrefLang":"pt","href":"https://braiantroncoso.github.io/claude-automation/pt/agenthub/"}],["$","link","14",{"rel":"alternate","hrefLang":"x-default","href":"https://braiantroncoso.github.io/claude-automation/agenthub/"}],["$","meta","15",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","16",{"name":"apple-mobile-web-app-title","content":"Automatización con Claude"}],["$","meta","17",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","meta","18",{"property":"og:title","content":"EducacionIT AgentHub | Agentes de IA conectados aos seus dados"}],["$","meta","19",{"property":"og:description","content":"Teste ao vivo um agente de IA com conhecimento, ferramentas e regras, e veja como foi construído."}],["$","meta","20",{"property":"og:url","content":"https://braiantroncoso.github.io/claude-automation/pt/agenthub/"}],["$","meta","21",{"property":"og:locale","content":"pt_BR"}],["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","23",{"name":"twitter:title","content":"EducacionIT AgentHub | Agentes de IA conectados aos seus dados"}],["$","meta","24",{"name":"twitter:description","content":"Teste ao vivo um agente de IA com conhecimento, ferramentas e regras, e veja como foi construído."}],["$","meta","25",{"name":"twitter:image","content":"https://braiantroncoso.github.io/claude-automation/og.png"}],["$","link","26",{"rel":"apple-touch-icon","href":"/images/favicon-192.png"}],["$","$L1d","27",{}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$b"}},"u":"$@1f","b":"RJjkonv51vtZ5r457dsfr"}
+17:null
+1f:true
+b:300
+b:C
+d:"$undefined"
+a:"$undefined"
+1e:"$undefined"
+18:"$undefined"
