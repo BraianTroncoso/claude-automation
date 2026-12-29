@@ -4,6 +4,10 @@ Updated: 2026-11-07 · Codex.
 
 EducacionIT Studio is implemented across the main site's route families in `apps/web/`, with the owner's approved softer light/dark palettes. Branch: `codex/mga-studio-rebrand`, tracking `origin/codex/mga-studio-rebrand`. [ADR 0005](decisions/0005-studio-sitewide-themes.md) updates the palette and scope of [ADR 0004](decisions/0004-studio-rebrand.md); [coverage and maintenance](product/studio-design-system.md) records the page families. The original [benchmark](product/reports/Rebranding%20de%20consultor%C3%ADa%20EducacionIT.md) remains available.
 
+## Course examples
+
+- 2026-12-29: `automation/clase-08/` holds two standalone demos of the same three-role team, one with Claude Code subagents and one with CrewAI. They are not part of the static builds. Neither has been run yet against a live model.
+
 ## Implemented
 
 - Canonical semantic palette, prepaint appearance, blue primary actions, neutral final contact surface, theme-aware controls, SVG and canvas charts, and matching icon/social assets.

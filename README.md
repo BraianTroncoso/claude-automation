@@ -70,6 +70,7 @@ npm run deploy
 
 - `apps/`: código, contenido y assets públicos de cada sitio.
 - `automation/n8n/`: workflows exportados y sus assets.
+- `automation/clase-08/`: el mismo equipo de agentes hecho con [subagentes de Claude Code](automation/clase-08/subagentes/) y con [CrewAI](automation/clase-08/crewai/).
 - `infra/sqlite/`: contenido del sitio (schema + datos), un único archivo SQLite compilado en build-time.
 - `scripts/`: build, diagnóstico, verificaciones y utilidades.
 - `docs/`: arquitectura, decisiones, runbooks, planes y material histórico.

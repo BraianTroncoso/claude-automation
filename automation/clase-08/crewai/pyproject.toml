@@ -1,0 +1,12 @@
+[project]
+name = "clase-08-crewai"
+version = "0.1.0"
+description = "Ejemplo de la clase 8: un equipo de CrewAI que escribe una publicación"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[google-genai,litellm]==1.15.56",
+    "python-dotenv",
+]
+
+[tool.uv]
+package = false
