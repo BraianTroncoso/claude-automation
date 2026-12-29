@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BarChart2, TrendingUp, Bot, Activity, Calendar, HelpCircle, Share2, Home, Globe2, Plug } from "lucide-react";
+import { BarChart2, TrendingUp, Bot, Activity, Calendar, HelpCircle, Share2, Home, Globe2, Plug, Network } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MCPExplainer from "@/components/recursos/MCPExplainer";
+import AgentPatternsExplainer from "@/components/recursos/AgentPatternsExplainer";
 import TokenCalculator from "@/components/recursos/TokenCalculator";
 import InvestmentDashboard from "@/components/recursos/InvestmentDashboard";
 import ExchangeRates from "@/components/recursos/ExchangeRates";
@@ -22,6 +23,7 @@ import { DASHBOARDS } from "@/lib/indec/types";
 
 type TabId =
   | "mcp"
+  | "agent-patterns"
   | "mortgages"
   | "roi"
   | "arch"
@@ -99,6 +101,12 @@ const TAB_CATEGORIES: TabCategory[] = [
         id: "mcp",
         icon: <Plug size={16} />,
         label: { es: "¿Qué es un MCP?", en: "What is an MCP?", pt: "O que é um MCP?" },
+        wide: true,
+      },
+      {
+        id: "agent-patterns",
+        icon: <Network size={16} />,
+        label: { es: "Patrones de agentes", en: "Agent patterns", pt: "Padrões de agentes" },
         wide: true,
       },
       {
@@ -259,6 +267,7 @@ export default function RecursosClient() {
             <div className="signal-argentina-lab__cards">{DASHBOARDS.map(d => <Link key={d.slug} href={`/recursos/${d.slug}/`} className="signal-argentina-card" data-analytics={`recursos_indec_${d.slug.replaceAll('-', '_')}`}><span className="signal-argentina-card__meta"><b>LAB {d.number}</b>{d.tag}</span><h3>{d.title}</h3><p>{d.description}</p><span>{lang === 'es' ? 'Explorar dashboard' : 'Explore dashboard'}<i aria-hidden="true">↗</i></span></Link>)}</div>
           </section>}
           {activeTab === "mcp" && <MCPExplainer />}
+          {activeTab === "agent-patterns" && <AgentPatternsExplainer />}
           {activeTab === "mortgages" && <MortgageUvaCalculator />}
           {activeTab === "roi" && <ROICalculator />}
           {activeTab === "arch" && <ArchVisualizer />}
