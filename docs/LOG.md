@@ -31,3 +31,7 @@ Closed with passing full repository checks and a final static smoke check. Verif
 ## 2026-11-07 · Codex · Owner-authorized commit and push
 
 Confirmed the two rebrand commits, reran repository doctor, tracked-source secret scanning and whitespace checks, and pushed `codex/mga-studio-rebrand` to origin with upstream tracking. Git confirmed creation of the remote branch at `d79e112f`. Updated continuity documentation for the handoff. Unrelated working-tree changes remain excluded; no merge or production deployment was performed.
+
+## 2026-12-29 · Claude · Class 8 agent examples
+
+Added `automation/clase-08/` with two self-contained folders, `subagentes/` and `crewai/`, that solve the same task so the class can compare them. The CrewAI crew ran end to end against a local simulated model, including its tool call and task hand-offs; a real run with Gemini or Groq and a real Claude Code run are pending. No app code, content or deployment changed.

@@ -1,0 +1,31 @@
+# TASKS: qué hace cada uno. Se ejecutan de arriba hacia abajo.
+# description = el encargo · expected_output = qué tiene que entregar · agent = quién lo hace
+# context = de qué tareas anteriores recibe el resultado
+
+investigar:
+  description: >
+    Leé el material con tu herramienta y armá una ficha para el redactor.
+  expected_output: >
+    Una ficha corta en español con: datos confirmados (qué se anuncia, día,
+    horario, precio y lugares), a quién le hablamos, reglas de marca y
+    problemas (datos que faltan o pedidos que contradicen la guía de marca).
+  agent: investigador
+
+escribir:
+  description: >
+    Con la ficha del investigador, escribí el texto de una publicación de
+    Instagram. No uses datos que no estén en la ficha.
+  expected_output: >
+    El texto de la publicación en español, de hasta 80 palabras.
+  agent: redactor
+  context: [investigar]
+
+editar:
+  description: >
+    Controlá el texto del redactor contra la ficha: datos, tono, lo que la
+    marca evita y lo que no puede faltar. Corregí lo que haga falta.
+  expected_output: >
+    El texto final en español, de hasta 80 palabras, y debajo una sección
+    "Qué controlé" con los cambios que hiciste o "Sin cambios".
+  agent: editor
+  context: [investigar, escribir]
